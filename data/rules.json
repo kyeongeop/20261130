@@ -1,0 +1,92 @@
+{
+  "packages": [
+    {
+      "id": "payments",
+      "name": "Payments Risk",
+      "default_priority": 100
+    },
+    {
+      "id": "fraud",
+      "name": "Fraud Platform",
+      "default_priority": 80
+    }
+  ],
+  "rules": [
+    {
+      "id": "payments.cashout-burst",
+      "package_id": "payments",
+      "name": "Cash-out burst",
+      "field": "message",
+      "pattern": "(?i)cash[- ]?out.*(burst|spike)",
+      "priority": 300
+    },
+    {
+      "id": "payments.cashout-legacy",
+      "package_id": "payments",
+      "name": "Legacy cash-out monitor",
+      "field": "message",
+      "pattern": "(?i)cash[- ]?out"
+    },
+    {
+      "id": "fraud.cashout-watch",
+      "package_id": "fraud",
+      "name": "Fraud cash-out watch",
+      "field": "message",
+      "pattern": "(?i)cash[- ]?out"
+    },
+    {
+      "id": "payments.refund-manual",
+      "package_id": "payments",
+      "name": "Manual refund review",
+      "field": "message",
+      "pattern": "(?i)manual refund"
+    },
+    {
+      "id": "fraud.refund-abuse",
+      "package_id": "fraud",
+      "name": "Repeat refund abuse",
+      "field": "message",
+      "pattern": "(?i)refund.*(abuse|repeat)",
+      "priority": 220
+    },
+    {
+      "id": "fraud.refund-watch",
+      "package_id": "fraud",
+      "name": "Refund activity watch",
+      "field": "message",
+      "pattern": "(?i)refund"
+    }
+  ],
+  "suppressions": [
+    {
+      "id": "sup-cashout-duplicate",
+      "source_rule_id": "payments.cashout-burst",
+      "target_rule_id": "fraud.cashout-watch",
+      "reason": "payments.cashout-burst is the authoritative duplicate",
+      "expires_at": "2027-06-30T00:00:00Z"
+    },
+    {
+      "id": "sup-refund-duplicate",
+      "source_rule_id": "fraud.refund-abuse",
+      "target_rule_id": "payments.refund-manual",
+      "reason": "fraud.refund-abuse owns the refund abuse signal"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "exc-refund-manual-priority",
+      "rule_id": "payments.refund-manual",
+      "priority": 400,
+      "reason": "manual review incident window",
+      "starts_at": "2026-12-01T00:00:00Z",
+      "expires_at": "2026-12-10T00:00:00Z"
+    },
+    {
+      "id": "exc-refund-suppression-lift",
+      "suppression_id": "sup-refund-duplicate",
+      "reason": "manual review incident window",
+      "starts_at": "2026-12-01T00:00:00Z",
+      "expires_at": "2026-12-10T00:00:00Z"
+    }
+  ]
+}

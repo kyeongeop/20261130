@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "id": "evt-cashout-001",
+      "timestamp": "2026-12-01T09:00:00Z",
+      "fields": {
+        "message": "CASH-OUT burst detected for account 8812"
+      }
+    },
+    {
+      "id": "evt-refund-001",
+      "timestamp": "2026-12-05T10:00:00Z",
+      "fields": {
+        "message": "repeat refund abuse with manual refund review"
+      }
+    },
+    {
+      "id": "evt-refund-002",
+      "timestamp": "2026-12-20T10:00:00Z",
+      "fields": {
+        "message": "repeat refund abuse with manual refund review"
+      }
+    }
+  ]
+}
