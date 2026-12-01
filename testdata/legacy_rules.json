@@ -1,0 +1,131 @@
+{
+  "rules": [
+    {
+      "id": "credential-leak",
+      "name": "外发凭据泄露",
+      "severity": "high",
+      "version": "2026.11.30-1",
+      "logic": "all",
+      "filters": [
+        { "field": "source", "operator": "eq", "value": "external" },
+        { "field": "content", "operator": "regex", "value": "(?i)(password|secret)\\s*[:=]\\s*\\S+" },
+        { "field": "department", "operator": "starts_with", "value": "fin" },
+        { "field": "ticket_tag", "operator": "includes", "value": "P1" }
+      ]
+    },
+    {
+      "id": "internal-note",
+      "name": "内部备注检查",
+      "priority": 30,
+      "filter": {
+        "logic": "or",
+        "filters": [
+          { "field": "employee_note", "operator": "contains", "value": "loan" },
+          { "field": "source", "operator": "present" }
+        ]
+      }
+    },
+    {
+      "id": "nested-and",
+      "name": "嵌套合取",
+      "severity": "medium",
+      "filter": {
+        "logic": "and",
+        "filters": [
+          {
+            "logic": "and",
+            "filters": [
+              { "field": "region", "operator": "equals", "value": "apac" },
+              { "field": "amount", "operator": "suffix", "value": "00" }
+            ]
+          },
+          { "field": "channel", "operator": "exists" }
+        ]
+      }
+    },
+    {
+      "id": "mixed-logic",
+      "name": "混合逻辑",
+      "severity": "low",
+      "filter": {
+        "logic": "and",
+        "filters": [
+          { "field": "a", "operator": "equals", "value": "1" },
+          {
+            "logic": "or",
+            "filters": [
+              { "field": "b", "operator": "equals", "value": "2" },
+              { "field": "c", "operator": "equals", "value": "3" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-operator",
+      "name": "未知操作符",
+      "severity": "low",
+      "filter": {
+        "logic": "all",
+        "filters": [
+          { "field": "score", "operator": "gt", "value": "90" }
+        ]
+      }
+    },
+    {
+      "id": "negated-operator",
+      "name": "取反操作符",
+      "severity": "info",
+      "filter": {
+        "logic": "all",
+        "filters": [
+          { "field": "env", "operator": "ne", "value": "prod" }
+        ]
+      }
+    },
+    {
+      "id": "bad-regexp",
+      "name": "非法正则",
+      "severity": "info",
+      "filter": {
+        "logic": "all",
+        "filters": [
+          { "field": "content", "operator": "regexp", "value": "([0-9]+" }
+        ]
+      }
+    },
+    {
+      "id": "missing-priority",
+      "name": "缺少优先级",
+      "filter": {
+        "logic": "all",
+        "filters": [
+          { "field": "x", "operator": "equals", "value": "y" }
+        ]
+      }
+    },
+    {
+      "id": "disabled-rule",
+      "name": "已停用规则",
+      "enabled": false,
+      "severity": "high",
+      "filter": {
+        "logic": "all",
+        "filters": [
+          { "field": "x", "operator": "equals", "value": "y" }
+        ]
+      }
+    },
+    {
+      "id": "credential-leak",
+      "name": "重复 ID",
+      "severity": "low",
+      "filter": {
+        "logic": "all",
+        "filters": [
+          { "field": "z", "operator": "equals", "value": "q" }
+        ]
+      }
+    }
+  ]
+}
