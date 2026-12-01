@@ -1,0 +1,22 @@
+{
+  "service": "payment-service",
+  "environment": "production",
+  "keys": [
+    {
+      "id": "ps-signing",
+      "purpose": "签名支付回调报文",
+      "algorithm": "HMAC-SHA256",
+      "version": 3,
+      "owner": "alice@example.com",
+      "secret": "FAKE-SECRET-payment-signing-v3-do-not-use"
+    },
+    {
+      "id": "ps-encryption",
+      "purpose": "加密落库的银行卡令牌",
+      "algorithm": "AES-256-GCM",
+      "version": 1,
+      "owner": "bob@example.com",
+      "secret": "FAKE-SECRET-payment-encryption-v1-do-not-use"
+    }
+  ]
+}

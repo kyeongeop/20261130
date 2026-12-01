@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>密钥轮换控制台 · 密钥清单</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+           margin: 2rem; line-height: 1.5; }
+    h1 { font-size: 1.4rem; }
+    .toolbar { display: flex; gap: .75rem; align-items: center; margin: 1rem 0; }
+    .notice { padding: .5rem .75rem; border-radius: 6px;
+              background: #e6f4ea; color: #1e6b34; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    th, td { border: 1px solid #9993; padding: .45rem .6rem; text-align: left; }
+    th { background: #8881; }
+    code { font-family: ui-monospace, monospace; }
+    button { padding: .45rem .9rem; border-radius: 6px; cursor: pointer; }
+    .hint { color: #666; font-size: .85rem; }
+    .empty { padding: 1.5rem; text-align: center; color: #666; }
+  </style>
+</head>
+<body>
+  <h1>密钥轮换控制台 · 密钥清单</h1>
+  <p class="hint">清单仅保存元数据与短指纹（SHA-256 前 12 位），不保存也不展示完整密钥。</p>
+
+  <div class="toolbar">
+    <form method="post" action="/import">
+      <button type="submit">从服务配置导入</button>
+    </form>
+    <span>共 {{.Total}} 条记录</span>
+  </div>
+
+  {{if .Notice}}<p class="notice">{{.Notice}}</p>{{end}}
+
+  {{if .Keys}}
+  <table>
+    <thead>
+      <tr>
+        <th>服务 / 密钥</th>
+        <th>用途</th>
+        <th>算法</th>
+        <th>版本</th>
+        <th>负责人</th>
+        <th>所在环境</th>
+        <th>短指纹</th>
+        <th>最后访问时间</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Keys}}
+      <tr>
+        <td>{{.Service}}<br><code>{{.KeyID}}</code></td>
+        <td>{{.Purpose}}</td>
+        <td>{{.Algorithm}}</td>
+        <td>v{{.Version}}</td>
+        <td>{{.Owner}}</td>
+        <td>{{.Environment}}</td>
+        <td><code>{{.Fingerprint}}</code></td>
+        <td>{{.LastAccessed}}</td>
+        <td>
+          <form method="post" action="/keys/{{.ID}}/touch">
+            <button type="submit">标记已访问</button>
+          </form>
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="empty">暂无密钥记录，点击“从服务配置导入”加载本地夹具中的服务配置。</p>
+  {{end}}
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "service": "auth-service",
+  "environment": "staging",
+  "keys": [
+    {
+      "id": "as-jwt",
+      "purpose": "签发内部 JWT 访问令牌",
+      "algorithm": "RS256",
+      "version": 5,
+      "owner": "carol@example.com",
+      "secret": "FAKE-SECRET-auth-jwt-private-key-v5-do-not-use"
+    },
+    {
+      "id": "as-mtls",
+      "purpose": "网关双向 TLS 客户端证书私钥",
+      "algorithm": "ECDSA-P256",
+      "version": 2,
+      "owner": "dave@example.com",
+      "secret": "FAKE-SECRET-auth-mtls-ecdsa-v2-do-not-use"
+    }
+  ]
+}
