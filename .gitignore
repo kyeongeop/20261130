@@ -1,0 +1,8 @@
+# Runtime data and local master key must never be committed
+/data/
+*.key
+*.json.tmp
+
+# Build output
+/keyconsole
+/cmd/server/server
