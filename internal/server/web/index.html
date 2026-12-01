@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日志脱敏规则管理</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>日志脱敏规则管理</h1>
+    <div class="badges">
+      <span id="activeBadge" class="badge">生效版本 -</span>
+      <span id="draftStatus" class="badge muted">草稿状态未知</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="rules">规则编辑</button>
+    <button class="tab" data-tab="validate">校验与冲突</button>
+    <button class="tab" data-tab="playground">脱敏测试</button>
+    <button class="tab" data-tab="versions">版本历史</button>
+  </nav>
+
+  <main>
+    <section id="tab-rules" class="panel active">
+      <div class="toolbar">
+        <button id="btnAdd" class="btn primary">+ 新建规则</button>
+        <button id="btnValidate" class="btn">保存前校验</button>
+        <button id="btnSave" class="btn">保存草稿</button>
+        <button id="btnPublish" class="btn success" disabled>发布为生效版本</button>
+        <span id="saveHint" class="hint"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="ruleTable">
+          <thead>
+            <tr>
+              <th>优先级</th><th>ID</th><th>名称</th><th>字段路径</th>
+              <th>值类型</th><th>动作</th><th>上下文例外</th><th>启用</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-validate" class="panel">
+      <div class="toolbar">
+        <button id="btnRevalidate" class="btn primary">重新校验当前草稿</button>
+        <span class="hint">错误规则会阻止发布；冲突规则始终在此展示。</span>
+      </div>
+      <h2>校验结果</h2>
+      <div id="issueSummary" class="summary"></div>
+      <ul id="issueList" class="issue-list"></ul>
+      <h2>冲突规则</h2>
+      <ul id="conflictList" class="conflict-list"></ul>
+    </section>
+
+    <section id="tab-playground" class="panel">
+      <div class="play-grid">
+        <div>
+          <h2>输入日志 (JSON)</h2>
+          <textarea id="maskInput" class="code" rows="18"></textarea>
+          <button id="btnMask" class="btn primary">应用生效规则脱敏</button>
+        </div>
+        <div>
+          <h2>脱敏结果</h2>
+          <pre id="maskOutput" class="code output"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-versions" class="panel">
+      <div class="toolbar">
+        <button id="btnRefreshVersions" class="btn primary">刷新版本</button>
+      </div>
+      <ul id="versionList" class="version-list"></ul>
+    </section>
+  </main>
+
+  <div id="editorModal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="modalTitle">新建规则</h2>
+      <form id="ruleForm">
+        <div class="form-grid">
+          <label>ID <input name="id" required placeholder="r-unique-id"></label>
+          <label>名称 <input name="name" required placeholder="手机号脱敏"></label>
+          <label>字段路径 <input name="fieldPath" required placeholder="user.phone 或 items[*].id"></label>
+          <label>值类型
+            <select name="valueType">
+              <option value="string">string</option>
+              <option value="number">number</option>
+              <option value="boolean">boolean</option>
+              <option value="*">* (任意)</option>
+            </select>
+          </label>
+          <label>动作
+            <select name="action">
+              <option value="mask">mask (遮蔽)</option>
+              <option value="hash">hash (哈希)</option>
+              <option value="remove">remove (移除)</option>
+              <option value="keep">keep (保留，覆盖更低优先级)</option>
+            </select>
+          </label>
+          <label>优先级 <input name="priority" type="number" min="0" value="100"></label>
+          <label>遮蔽字符 <input name="maskChar" maxlength="1" value="*" placeholder="*"></label>
+          <label>保留前缀长度 <input name="keepPrefix" type="number" min="0" value="0"></label>
+          <label>保留后缀长度 <input name="keepSuffix" type="number" min="0" value="0"></label>
+          <label class="check"><input name="enabled" type="checkbox" checked> 启用规则</label>
+        </div>
+        <h3>上下文例外（命中时跳过本规则）</h3>
+        <div id="exceptionRows"></div>
+        <button type="button" id="btnAddException" class="btn">+ 添加例外</button>
+        <div class="modal-actions">
+          <button type="button" id="btnCancelEdit" class="btn">取消</button>
+          <button type="submit" class="btn primary">应用到草稿</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
