@@ -1,0 +1,10 @@
+{"env":"test","event":"login","ts":"2026-12-01T09:00:00Z","user":{"email":"fixture@example.com","id":1001}}
+{"env":"production","event":"login","ts":"2026-12-01T09:01:00Z","user":{"email":"[REDACTED:email]","id":1001}}
+{"env":"test","event":"login","ts":"2026-12-01T09:02:00Z","user":{"email":"[REDACTED:email]","phone":"[REDACTED:phone]"}}
+{"api_key":"[REDACTED:generic_token]","env":"test","event":"deploy","ts":"2026-12-01T09:03:00Z"}
+{"env":"test","event":"oauth","token":"[REDACTED:jwt]","ts":"2026-12-01T09:04:00Z"}
+{"env":"test","event":"password_reset","ts":"2026-12-01T09:05:00Z","user":{"password":"[REDACTED:password]"}}
+{"email":"fixture@example.com","env":"test","event":"signup","referral":"[REDACTED:email]","ts":"2026-12-01T09:06:00Z"}
+{"env":"test","event":"ci","message":"using example token ghp_testtoken1234567890abcdefghijklmnop now","ts":"2026-12-01T09:07:00Z"}
+{"env":"test","event":"ci","message":"using real token [REDACTED:github_token] now","ts":"2026-12-01T09:08:00Z"}
+plain text line contact fixture@example.com in test logs and bearer token [REDACTED:bearer_token]

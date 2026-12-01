@@ -1,0 +1,10 @@
+{"ts":"2026-12-01T09:00:00Z","env":"test","event":"login","user":{"email":"fixture@example.com","id":1001}}
+{"ts":"2026-12-01T09:01:00Z","env":"production","event":"login","user":{"email":"fixture@example.com","id":1001}}
+{"ts":"2026-12-01T09:02:00Z","env":"test","event":"login","user":{"email":"alice@corp.example","phone":"13800001111"}}
+{"ts":"2026-12-01T09:03:00Z","env":"test","event":"deploy","api_key":"sk-live-9f8e7d6c5b4a39281706f5e4d3c2b1a0"}
+{"ts":"2026-12-01T09:04:00Z","env":"test","event":"oauth","token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"}
+{"ts":"2026-12-01T09:05:00Z","env":"test","event":"password_reset","user":{"password":"hunter2-rotated"}}
+{"ts":"2026-12-01T09:06:00Z","env":"test","event":"signup","email":"fixture@example.com","referral":"bob@example.org"}
+{"ts":"2026-12-01T09:07:00Z","env":"test","event":"ci","message":"using example token ghp_testtoken1234567890abcdefghijklmnop now"}
+{"ts":"2026-12-01T09:08:00Z","env":"test","event":"ci","message":"using real token ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghij now"}
+plain text line contact fixture@example.com in test logs and bearer token Bearer abcdefghijklmnopqrstuvwxyz1234567890

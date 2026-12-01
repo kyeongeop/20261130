@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "description": "日志脱敏规则。overridable=false 的规则代表明确的密钥/真实令牌，任何例外都不能覆盖。",
+  "field_rules": [
+    { "pattern": "password", "category": "password", "overridable": false },
+    { "pattern": "passwd", "category": "password", "overridable": false },
+    { "pattern": "secret", "category": "secret", "overridable": false },
+    { "pattern": "api_key", "category": "api_key", "overridable": false },
+    { "pattern": "apikey", "category": "api_key", "overridable": false },
+    { "pattern": "access_key", "category": "access_key", "overridable": false },
+    { "pattern": "accesskey", "category": "access_key", "overridable": false },
+    { "pattern": "secret_key", "category": "secret_key", "overridable": false },
+    { "pattern": "secretkey", "category": "secret_key", "overridable": false },
+    { "pattern": "client_secret", "category": "client_secret", "overridable": false },
+    { "pattern": "private_key", "category": "private_key", "overridable": false },
+    { "pattern": "token", "category": "token", "overridable": false },
+    { "pattern": "authorization", "category": "authorization", "overridable": false },
+    { "pattern": "auth", "category": "auth", "overridable": false },
+    { "pattern": "credential", "category": "credential", "overridable": false },
+    { "pattern": "email", "category": "email", "overridable": true },
+    { "pattern": "mail", "category": "email", "overridable": true },
+    { "pattern": "phone", "category": "phone", "overridable": true },
+    { "pattern": "mobile", "category": "phone", "overridable": true }
+  ],
+  "value_rules": [
+    {
+      "name": "email",
+      "category": "email",
+      "overridable": true,
+      "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+    },
+    {
+      "name": "jwt",
+      "category": "jwt",
+      "overridable": false,
+      "regex": "eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+"
+    },
+    {
+      "name": "pem_private_key",
+      "category": "private_key",
+      "overridable": false,
+      "regex": "-----BEGIN [A-Z ]*PRIVATE KEY-----[\\s\\S]*?-----END [A-Z ]*PRIVATE KEY-----"
+    },
+    {
+      "name": "aws_access_key_id",
+      "category": "aws_access_key_id",
+      "overridable": false,
+      "regex": "(?i)AKIA[0-9A-Z]{16}"
+    },
+    {
+      "name": "github_pat",
+      "category": "github_token",
+      "overridable": false,
+      "regex": "ghp_[A-Za-z0-9]{36}"
+    },
+    {
+      "name": "slack_token",
+      "category": "slack_token",
+      "overridable": false,
+      "regex": "xox[baprs]-[A-Za-z0-9-]{10,}"
+    },
+    {
+      "name": "bearer_token",
+      "category": "bearer_token",
+      "overridable": false,
+      "regex": "(?i)Bearer\\s+[A-Za-z0-9._~+/=-]{20,}"
+    },
+    {
+      "name": "generic_assignment",
+      "category": "generic_secret",
+      "overridable": false,
+      "regex": "(?i)(api[_-]?key|secret|token|password|passwd|access[_-]?key)\\s*[:=]\\s*[\"']?[A-Za-z0-9._~+/=-]{16,}[\"']?"
+    }
+  ],
+  "generic_token_detection": {
+    "enabled": true,
+    "category": "generic_token",
+    "min_length": 24,
+    "min_entropy": 3.8,
+    "min_char_classes": 3
+  }
+}

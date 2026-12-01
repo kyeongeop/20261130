@@ -1,0 +1,45 @@
+{
+  "rule_version": 1,
+  "rule_hash": "2512662d2e7b1735d871d61393dd3af0f0af8ea7e0a3b78d96d854e348d9ac30",
+  "updated_at": "2026-12-01T02:38:41.252642251Z",
+  "exceptions": [
+    {
+      "id": "exc_17e0143203b4",
+      "field": "email",
+      "value": "fixture@example.com",
+      "context": {
+        "env": "test"
+      },
+      "note": "测试夹具固定邮箱，仅在 env=test 的 JSON 日志中保留",
+      "created_at": "2026-12-01T02:38:41.144652563Z",
+      "rule_version": 1,
+      "rule_hash": "2512662d2e7b1735d871d61393dd3af0f0af8ea7e0a3b78d96d854e348d9ac30",
+      "status": "active",
+      "evaluated_at": "2026-12-01T02:38:41.252619878Z"
+    },
+    {
+      "id": "exc_38bbe8bf74a7",
+      "value": "fixture@example.com",
+      "context": {
+        "env": "test"
+      },
+      "note": "任意字段中的夹具邮箱，仅在 env=test 保留",
+      "created_at": "2026-12-01T02:38:41.181502485Z",
+      "rule_version": 1,
+      "rule_hash": "2512662d2e7b1735d871d61393dd3af0f0af8ea7e0a3b78d96d854e348d9ac30",
+      "status": "active",
+      "evaluated_at": "2026-12-01T02:38:41.252619878Z"
+    },
+    {
+      "id": "exc_9a2b09bde040",
+      "value": "fixture@example.com",
+      "context_text": "in test logs",
+      "note": "纯文本测试日志中的夹具邮箱",
+      "created_at": "2026-12-01T02:38:41.216651452Z",
+      "rule_version": 1,
+      "rule_hash": "2512662d2e7b1735d871d61393dd3af0f0af8ea7e0a3b78d96d854e348d9ac30",
+      "status": "active",
+      "evaluated_at": "2026-12-01T02:38:41.252619878Z"
+    }
+  ]
+}
