@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生产密钥轮换控制台</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient"></div>
+  <main id="login-view" class="login-shell">
+    <section class="login-card">
+      <div class="eyebrow">KEY CONTROL / LOCAL</div>
+      <h1>生产密钥轮换控制台</h1>
+      <p class="muted">高风险操作必须由两位管理员共同完成。销毁密钥、缩短轮换窗口和关闭审计均需独立审批。</p>
+      <form id="login-form" class="stack">
+        <label>管理员账号<input id="username" name="username" autocomplete="username" required></label>
+        <label>密码<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit" class="primary">登录控制台</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="app-view" class="app-shell" hidden>
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">PRODUCTION / FOUR-EYES</div>
+        <h1>密钥轮换控制台</h1>
+      </div>
+      <div class="identity">
+        <span id="current-user" class="user-chip"></span>
+        <button id="logout-button" class="ghost">退出</button>
+      </div>
+    </header>
+
+    <section id="summary" class="summary-grid" aria-label="概览"></section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>生产密钥</h2><p class="muted">轮换可直接执行；销毁和缩短窗口会创建审批申请。</p></div>
+        <button id="refresh-button" class="ghost">刷新状态</button>
+      </div>
+      <div id="key-grid" class="key-grid"></div>
+      <div id="audit-control" class="audit-control"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>双人审批</h2><p class="muted">申请人与审批人必须不同；审批通过后，仅原申请人可在时限内执行。</p></div>
+      </div>
+      <div id="approval-list" class="approval-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>审计日志</h2><p class="muted">审批生命周期始终留痕，并以前序哈希串联。</p></div>
+        <span id="audit-integrity" class="integrity"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>对象</th><th>结果</th></tr></thead>
+          <tbody id="audit-events"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="action-dialog">
+    <form id="action-form" method="dialog">
+      <div class="eyebrow">HIGH-RISK REQUEST</div>
+      <h2 id="dialog-title">发起高风险动作申请</h2>
+      <p id="dialog-description" class="muted"></p>
+      <input id="dialog-action" type="hidden">
+      <input id="dialog-target" type="hidden">
+      <label id="window-field" hidden>新的轮换窗口（天）<input id="dialog-window" type="number" min="1" step="1"></label>
+      <label>申请原因<textarea id="dialog-reason" rows="4" minlength="5" maxlength="500" required placeholder="说明变更背景、影响范围和回滚计划"></textarea></label>
+      <p class="notice">提交只会创建审批申请，不会执行动作。审批通过后需由你本人再次确认执行。</p>
+      <div class="dialog-actions">
+        <button type="button" id="dialog-cancel" class="ghost">取消</button>
+        <button type="submit" class="danger">提交审批申请</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
