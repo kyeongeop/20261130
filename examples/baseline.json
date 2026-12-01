@@ -1,0 +1,8 @@
+{
+  "components": [
+    {"name": "busybox", "version": "1.35.0"},
+    {"name": "openssl", "version": "3.0.13"},
+    {"name": "dropbear", "version": "2022.83"},
+    {"name": "linux-kernel", "version": "6.1.0"}
+  ]
+}
