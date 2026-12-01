@@ -1,0 +1,63 @@
+{
+  "version": "2026.11.1",
+  "description": "Local rules evaluated before release.",
+  "rules": [
+    {
+      "id": "phone",
+      "source": "testdata/rules/rules.json#phone",
+      "kind": "key",
+      "keys": ["phone", "mobile", "contact_phone", "mobile_phone"],
+      "replacement": "[REDACTED]",
+      "skip_values": ["unknown", "n/a", "-", "[REDACTED]", "<redacted>", "***"]
+    },
+    {
+      "id": "email",
+      "source": "testdata/rules/rules.json#email",
+      "kind": "key",
+      "keys": ["email", "contact_email", "user_email"],
+      "replacement": "[REDACTED]",
+      "skip_values": ["unknown", "n/a", "-", "[REDACTED]", "<redacted>", "***"]
+    },
+    {
+      "id": "id_card",
+      "source": "testdata/rules/rules.json#id_card",
+      "kind": "key",
+      "keys": ["id_card", "id_number", "citizen_id"],
+      "replacement": "[REDACTED]",
+      "skip_values": ["unknown", "n/a", "-", "[REDACTED]", "<redacted>", "***"]
+    },
+    {
+      "id": "password",
+      "source": "testdata/rules/rules.json#password",
+      "kind": "key",
+      "keys": ["password", "passwd", "pwd", "client_secret"],
+      "replacement": "[REDACTED]",
+      "skip_values": ["unknown", "n/a", "-", "[REDACTED]", "<redacted>", "***"]
+    },
+    {
+      "id": "token",
+      "source": "testdata/rules/rules.json#token",
+      "kind": "key",
+      "keys": ["token", "access_token", "refresh_token"],
+      "replacement": "[REDACTED]",
+      "skip_values": ["unknown", "n/a", "-", "[REDACTED]", "<redacted>", "***"]
+    },
+    {
+      "id": "authorization",
+      "source": "testdata/rules/rules.json#authorization",
+      "kind": "key",
+      "keys": ["authorization"],
+      "replacement": "[REDACTED]",
+      "take_rest": true,
+      "skip_values": ["unknown", "n/a", "-", "[REDACTED]", "<redacted>", "***"]
+    },
+    {
+      "id": "api_key",
+      "source": "testdata/rules/rules.json#api_key",
+      "kind": "key",
+      "keys": ["api_key"],
+      "replacement": "[REDACTED]",
+      "skip_values": ["unknown", "n/a", "-", "[REDACTED]", "<redacted>", "***"]
+    }
+  ]
+}

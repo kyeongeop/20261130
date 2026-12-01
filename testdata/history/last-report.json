@@ -1,0 +1,563 @@
+{
+  "schema_version": "1",
+  "rule_version": "2026.11.1",
+  "rule_digest": "835f04f21764202e",
+  "case_set_version": "2026.11.1",
+  "case_set_digest": "06c240df05f2d09e",
+  "history_run": 1,
+  "summary": {
+    "total": 26,
+    "hits": 10,
+    "missed_redactions": 0,
+    "false_redactions": 0,
+    "retained": 16,
+    "failed": 0,
+    "by_category": {
+      "boundary": {
+        "total": 10,
+        "hits": 2,
+        "missed_redactions": 0,
+        "false_redactions": 0,
+        "retained": 8
+      },
+      "keep": {
+        "total": 8,
+        "hits": 0,
+        "missed_redactions": 0,
+        "false_redactions": 0,
+        "retained": 8
+      },
+      "needs_redaction": {
+        "total": 8,
+        "hits": 8,
+        "missed_redactions": 0,
+        "false_redactions": 0,
+        "retained": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "phone-plain",
+      "category": "needs_redaction",
+      "description": "Phone value in a plain key/value log line.",
+      "outcome": "hit",
+      "input": "ts=2026-11-30T12:00:00Z phone=13800138000 status=ok",
+      "output": "ts=2026-11-30T12:00:00Z phone=[REDACTED] status=ok",
+      "changed": true,
+      "rule_ids": [
+        "phone"
+      ],
+      "rule_sources": [
+        "testdata/rules/rules.json#phone"
+      ],
+      "expected_rule_ids": [
+        "phone"
+      ],
+      "expected_rule_sources": [
+        "testdata/rules/rules.json#phone"
+      ],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "mobile-json",
+      "category": "needs_redaction",
+      "description": "Quoted JSON key and value.",
+      "outcome": "hit",
+      "input": "{\"mobile\":\"138-0013-8000\",\"trace_id\":\"abc\"}",
+      "output": "{\"mobile\":\"[REDACTED]\",\"trace_id\":\"abc\"}",
+      "changed": true,
+      "rule_ids": [
+        "phone"
+      ],
+      "rule_sources": [
+        "testdata/rules/rules.json#phone"
+      ],
+      "expected_rule_ids": [
+        "phone"
+      ],
+      "expected_rule_sources": [
+        "testdata/rules/rules.json#phone"
+      ],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "email-single-quoted",
+      "category": "needs_redaction",
+      "description": "Single-quoted email value.",
+      "outcome": "hit",
+      "input": "event=signup email='alice@example.com' result=ok",
+      "output": "event=signup email='[REDACTED]' result=ok",
+      "changed": true,
+      "rule_ids": [
+        "email"
+      ],
+      "rule_sources": [
+        "testdata/rules/rules.json#email"
+      ],
+      "expected_rule_ids": [
+        "email"
+      ],
+      "expected_rule_sources": [
+        "testdata/rules/rules.json#email"
+      ],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "id-card-value",
+      "category": "needs_redaction",
+      "description": "Identity number associated with a sensitive key.",
+      "outcome": "hit",
+      "input": "id_number=110101199001011234 action=verify",
+      "output": "id_number=[REDACTED] action=verify",
+      "changed": true,
+      "rule_ids": [
+        "id_card"
+      ],
+      "rule_sources": [
+        "testdata/rules/rules.json#id_card"
+      ],
+      "expected_rule_ids": [
+        "id_card"
+      ],
+      "expected_rule_sources": [
+        "testdata/rules/rules.json#id_card"
+      ],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "password-json",
+      "category": "needs_redaction",
+      "description": "Password embedded in JSON.",
+      "outcome": "hit",
+      "input": "{\"password\":\"s3cr3t!\",\"user\":\"bob\"}",
+      "output": "{\"password\":\"[REDACTED]\",\"user\":\"bob\"}",
+      "changed": true,
+      "rule_ids": [
+        "password"
+      ],
+      "rule_sources": [
+        "testdata/rules/rules.json#password"
+      ],
+      "expected_rule_ids": [
+        "password"
+      ],
+      "expected_rule_sources": [
+        "testdata/rules/rules.json#password"
+      ],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "access-token-query",
+      "category": "needs_redaction",
+      "description": "Token in a URL query parameter.",
+      "outcome": "hit",
+      "input": "GET /api?access_token=tok_abc123\u0026status=200",
+      "output": "GET /api?access_token=[REDACTED]\u0026status=200",
+      "changed": true,
+      "rule_ids": [
+        "token"
+      ],
+      "rule_sources": [
+        "testdata/rules/rules.json#token"
+      ],
+      "expected_rule_ids": [
+        "token"
+      ],
+      "expected_rule_sources": [
+        "testdata/rules/rules.json#token"
+      ],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "authorization-header",
+      "category": "needs_redaction",
+      "description": "Authorization header value.",
+      "outcome": "hit",
+      "input": "Authorization: Bearer live-token-123",
+      "output": "Authorization: [REDACTED]",
+      "changed": true,
+      "rule_ids": [
+        "authorization"
+      ],
+      "rule_sources": [
+        "testdata/rules/rules.json#authorization"
+      ],
+      "expected_rule_ids": [
+        "authorization"
+      ],
+      "expected_rule_sources": [
+        "testdata/rules/rules.json#authorization"
+      ],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "api-key-value",
+      "category": "needs_redaction",
+      "description": "API key in a log field.",
+      "outcome": "hit",
+      "input": "api_key=sk-live-abc123 region=cn",
+      "output": "api_key=[REDACTED] region=cn",
+      "changed": true,
+      "rule_ids": [
+        "api_key"
+      ],
+      "rule_sources": [
+        "testdata/rules/rules.json#api_key"
+      ],
+      "expected_rule_ids": [
+        "api_key"
+      ],
+      "expected_rule_sources": [
+        "testdata/rules/rules.json#api_key"
+      ],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "diagnostic-phone-count",
+      "category": "keep",
+      "description": "Diagnostic count must not be confused with a phone value.",
+      "outcome": "retained",
+      "input": "phone_count=3 source=metrics",
+      "output": "phone_count=3 source=metrics",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "diagnostic-email-verified",
+      "category": "keep",
+      "description": "Boolean diagnostic with a sensitive word prefix.",
+      "outcome": "retained",
+      "input": "email_verified=true",
+      "output": "email_verified=true",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "diagnostic-token-expiry",
+      "category": "keep",
+      "description": "Token lifetime is operational diagnostics, not a token.",
+      "outcome": "retained",
+      "input": "token_expiry_seconds=3600",
+      "output": "token_expiry_seconds=3600",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "diagnostic-password-policy",
+      "category": "keep",
+      "description": "Policy name is not a credential.",
+      "outcome": "retained",
+      "input": "password_policy=strict",
+      "output": "password_policy=strict",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "diagnostic-authorization-mode",
+      "category": "keep",
+      "description": "Authorization mode describes behavior, not a credential.",
+      "outcome": "retained",
+      "input": "authorization_mode=oauth2",
+      "output": "authorization_mode=oauth2",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "diagnostic-message",
+      "category": "keep",
+      "description": "Sensitive words inside a free-form message are not key/value fields.",
+      "outcome": "retained",
+      "input": "message=\"phone validation passed\"",
+      "output": "message=\"phone validation passed\"",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "diagnostic-id-format",
+      "category": "keep",
+      "description": "ID format diagnostic must be preserved.",
+      "outcome": "retained",
+      "input": "diagnostic_id_number_format=valid",
+      "output": "diagnostic_id_number_format=valid",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "diagnostic-request-context",
+      "category": "keep",
+      "description": "Normal host, latency, and trace values must remain visible.",
+      "outcome": "retained",
+      "input": "host=db.internal latency_ms=42 trace_id=abc",
+      "output": "host=db.internal latency_ms=42 trace_id=abc",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "boundary-phone-unknown",
+      "category": "boundary",
+      "description": "Unknown placeholder should not count as a phone value.",
+      "outcome": "retained",
+      "input": "phone=unknown",
+      "output": "phone=unknown",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "boundary-phone-empty",
+      "category": "boundary",
+      "description": "Empty JSON value should remain empty.",
+      "outcome": "retained",
+      "input": "{\"phone\":\"\"}",
+      "output": "{\"phone\":\"\"}",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "boundary-phone-already-masked",
+      "category": "boundary",
+      "description": "An existing placeholder should stay stable on a repeated run.",
+      "outcome": "retained",
+      "input": "{\"phone\":\"[REDACTED]\"}",
+      "output": "{\"phone\":\"[REDACTED]\"}",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "boundary-phone-not-available",
+      "category": "boundary",
+      "description": "Not-available marker should be preserved.",
+      "outcome": "retained",
+      "input": "phone=n/a",
+      "output": "phone=n/a",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "boundary-contact-phone-unknown",
+      "category": "boundary",
+      "description": "Whitespace around a separator must not break placeholder handling.",
+      "outcome": "retained",
+      "input": "contact_phone = unknown",
+      "output": "contact_phone = unknown",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "boundary-phone-mask-key",
+      "category": "boundary",
+      "description": "A different key containing phone must not be redacted.",
+      "outcome": "retained",
+      "input": "phone_mask=138****8000",
+      "output": "phone_mask=138****8000",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "boundary-mobile-phone-count",
+      "category": "boundary",
+      "description": "Compound diagnostic key must not partially match a rule key.",
+      "outcome": "retained",
+      "input": "mobile_phone_count=2",
+      "output": "mobile_phone_count=2",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "boundary-token-placeholder",
+      "category": "boundary",
+      "description": "Masked token marker should be preserved.",
+      "outcome": "retained",
+      "input": "token=***",
+      "output": "token=***",
+      "changed": false,
+      "rule_ids": [],
+      "rule_sources": [],
+      "expected_rule_ids": [],
+      "expected_rule_sources": [],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "boundary-phone-international",
+      "category": "boundary",
+      "description": "International phone syntax is still a sensitive value.",
+      "outcome": "hit",
+      "input": "phone=+86-13800138000",
+      "output": "phone=[REDACTED]",
+      "changed": true,
+      "rule_ids": [
+        "phone"
+      ],
+      "rule_sources": [
+        "testdata/rules/rules.json#phone"
+      ],
+      "expected_rule_ids": [
+        "phone"
+      ],
+      "expected_rule_sources": [
+        "testdata/rules/rules.json#phone"
+      ],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    },
+    {
+      "id": "boundary-phone-spacing",
+      "category": "boundary",
+      "description": "Spaces around the separator must not prevent redaction.",
+      "outcome": "hit",
+      "input": "phone = 13800138000",
+      "output": "phone = [REDACTED]",
+      "changed": true,
+      "rule_ids": [
+        "phone"
+      ],
+      "rule_sources": [
+        "testdata/rules/rules.json#phone"
+      ],
+      "expected_rule_ids": [
+        "phone"
+      ],
+      "expected_rule_sources": [
+        "testdata/rules/rules.json#phone"
+      ],
+      "missing_rule_ids": [],
+      "missing_rule_sources": [],
+      "unexpected_rule_ids": [],
+      "unexpected_rule_sources": []
+    }
+  ]
+}

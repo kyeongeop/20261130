@@ -1,0 +1,260 @@
+{
+  "version": "2026.11.1",
+  "description": "One local run covering redaction, retention, and boundary cases.",
+  "cases": [
+    {
+      "id": "phone-plain",
+      "category": "needs_redaction",
+      "description": "Phone value in a plain key/value log line.",
+      "input": "ts=2026-11-30T12:00:00Z phone=13800138000 status=ok",
+      "expect": {
+        "redacted": true,
+        "rule_ids": ["phone"],
+        "output": "ts=2026-11-30T12:00:00Z phone=[REDACTED] status=ok"
+      }
+    },
+    {
+      "id": "mobile-json",
+      "category": "needs_redaction",
+      "description": "Quoted JSON key and value.",
+      "input": "{\"mobile\":\"138-0013-8000\",\"trace_id\":\"abc\"}",
+      "expect": {
+        "redacted": true,
+        "rule_ids": ["phone"],
+        "output": "{\"mobile\":\"[REDACTED]\",\"trace_id\":\"abc\"}"
+      }
+    },
+    {
+      "id": "email-single-quoted",
+      "category": "needs_redaction",
+      "description": "Single-quoted email value.",
+      "input": "event=signup email='alice@example.com' result=ok",
+      "expect": {
+        "redacted": true,
+        "rule_ids": ["email"],
+        "output": "event=signup email='[REDACTED]' result=ok"
+      }
+    },
+    {
+      "id": "id-card-value",
+      "category": "needs_redaction",
+      "description": "Identity number associated with a sensitive key.",
+      "input": "id_number=110101199001011234 action=verify",
+      "expect": {
+        "redacted": true,
+        "rule_ids": ["id_card"],
+        "output": "id_number=[REDACTED] action=verify"
+      }
+    },
+    {
+      "id": "password-json",
+      "category": "needs_redaction",
+      "description": "Password embedded in JSON.",
+      "input": "{\"password\":\"s3cr3t!\",\"user\":\"bob\"}",
+      "expect": {
+        "redacted": true,
+        "rule_ids": ["password"],
+        "output": "{\"password\":\"[REDACTED]\",\"user\":\"bob\"}"
+      }
+    },
+    {
+      "id": "access-token-query",
+      "category": "needs_redaction",
+      "description": "Token in a URL query parameter.",
+      "input": "GET /api?access_token=tok_abc123&status=200",
+      "expect": {
+        "redacted": true,
+        "rule_ids": ["token"],
+        "output": "GET /api?access_token=[REDACTED]&status=200"
+      }
+    },
+    {
+      "id": "authorization-header",
+      "category": "needs_redaction",
+      "description": "Authorization header value.",
+      "input": "Authorization: Bearer live-token-123",
+      "expect": {
+        "redacted": true,
+        "rule_ids": ["authorization"],
+        "output": "Authorization: [REDACTED]"
+      }
+    },
+    {
+      "id": "api-key-value",
+      "category": "needs_redaction",
+      "description": "API key in a log field.",
+      "input": "api_key=sk-live-abc123 region=cn",
+      "expect": {
+        "redacted": true,
+        "rule_ids": ["api_key"],
+        "output": "api_key=[REDACTED] region=cn"
+      }
+    },
+    {
+      "id": "diagnostic-phone-count",
+      "category": "keep",
+      "description": "Diagnostic count must not be confused with a phone value.",
+      "input": "phone_count=3 source=metrics",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "diagnostic-email-verified",
+      "category": "keep",
+      "description": "Boolean diagnostic with a sensitive word prefix.",
+      "input": "email_verified=true",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "diagnostic-token-expiry",
+      "category": "keep",
+      "description": "Token lifetime is operational diagnostics, not a token.",
+      "input": "token_expiry_seconds=3600",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "diagnostic-password-policy",
+      "category": "keep",
+      "description": "Policy name is not a credential.",
+      "input": "password_policy=strict",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "diagnostic-authorization-mode",
+      "category": "keep",
+      "description": "Authorization mode describes behavior, not a credential.",
+      "input": "authorization_mode=oauth2",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "diagnostic-message",
+      "category": "keep",
+      "description": "Sensitive words inside a free-form message are not key/value fields.",
+      "input": "message=\"phone validation passed\"",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "diagnostic-id-format",
+      "category": "keep",
+      "description": "ID format diagnostic must be preserved.",
+      "input": "diagnostic_id_number_format=valid",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "diagnostic-request-context",
+      "category": "keep",
+      "description": "Normal host, latency, and trace values must remain visible.",
+      "input": "host=db.internal latency_ms=42 trace_id=abc",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "boundary-phone-unknown",
+      "category": "boundary",
+      "description": "Unknown placeholder should not count as a phone value.",
+      "input": "phone=unknown",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "boundary-phone-empty",
+      "category": "boundary",
+      "description": "Empty JSON value should remain empty.",
+      "input": "{\"phone\":\"\"}",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "boundary-phone-already-masked",
+      "category": "boundary",
+      "description": "An existing placeholder should stay stable on a repeated run.",
+      "input": "{\"phone\":\"[REDACTED]\"}",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "boundary-phone-not-available",
+      "category": "boundary",
+      "description": "Not-available marker should be preserved.",
+      "input": "phone=n/a",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "boundary-contact-phone-unknown",
+      "category": "boundary",
+      "description": "Whitespace around a separator must not break placeholder handling.",
+      "input": "contact_phone = unknown",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "boundary-phone-mask-key",
+      "category": "boundary",
+      "description": "A different key containing phone must not be redacted.",
+      "input": "phone_mask=138****8000",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "boundary-mobile-phone-count",
+      "category": "boundary",
+      "description": "Compound diagnostic key must not partially match a rule key.",
+      "input": "mobile_phone_count=2",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "boundary-token-placeholder",
+      "category": "boundary",
+      "description": "Masked token marker should be preserved.",
+      "input": "token=***",
+      "expect": {
+        "redacted": false
+      }
+    },
+    {
+      "id": "boundary-phone-international",
+      "category": "boundary",
+      "description": "International phone syntax is still a sensitive value.",
+      "input": "phone=+86-13800138000",
+      "expect": {
+        "redacted": true,
+        "rule_ids": ["phone"],
+        "output": "phone=[REDACTED]"
+      }
+    },
+    {
+      "id": "boundary-phone-spacing",
+      "category": "boundary",
+      "description": "Spaces around the separator must not prevent redaction.",
+      "input": "phone = 13800138000",
+      "expect": {
+        "redacted": true,
+        "rule_ids": ["phone"],
+        "output": "phone = [REDACTED]"
+      }
+    }
+  ]
+}
