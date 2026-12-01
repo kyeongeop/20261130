@@ -1,0 +1,56 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "clang",
+      "displayName": "clang + libFuzzer + ASan + UBSan",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/clang",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "$env{HOME}/.local/llvm21/usr/lib/llvm-21/bin/clang",
+        "CMAKE_CXX_COMPILER": "$env{HOME}/.local/llvm21/usr/lib/llvm-21/bin/clang++",
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "COVBUDGET_ASAN": "ON",
+        "COVBUDGET_UBSAN": "ON"
+      }
+    },
+    {
+      "name": "clang-system",
+      "displayName": "system clang toolchain",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/clang-system",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "clang",
+      "configurePreset": "clang"
+    },
+    {
+      "name": "clang-system",
+      "configurePreset": "clang-system"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "clang",
+      "configurePreset": "clang",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    }
+  ]
+}

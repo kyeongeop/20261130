@@ -1,0 +1,15 @@
+{
+  "fuzzer_binary": "../build/clang/message_parser",
+  "corpus_dir": "../work/message-parser/corpus",
+  "artifacts_dir": "../work/message-parser/artifacts",
+  "checkpoint_dir": "../work/message-parser/checkpoints",
+  "seed_corpus_dir": "../seeds/message-parser",
+  "budget": {
+    "max_total_time_sec": 30,
+    "max_executions": 5000000,
+    "rss_limit_mb": 512,
+    "coverage_stall_sec": 8,
+    "input_timeout_sec": 5
+  },
+  "extra_fuzzer_args": []
+}

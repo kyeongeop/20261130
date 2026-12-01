@@ -1,0 +1,11 @@
+{
+  "fuzzer_binary": "../build/clang/oom_allocator",
+  "corpus_dir": "../work/oom-allocator/corpus",
+  "artifacts_dir": "../work/oom-allocator/artifacts",
+  "checkpoint_dir": "../work/oom-allocator/checkpoints",
+  "budget": {
+    "max_total_time_sec": 20,
+    "rss_limit_mb": 120
+  },
+  "extra_fuzzer_args": []
+}

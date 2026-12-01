@@ -1,0 +1,13 @@
+{
+  "fuzzer_binary": "../build/clang/state_machine",
+  "corpus_dir": "../work/state-machine-time/corpus",
+  "artifacts_dir": "../work/state-machine-time/artifacts",
+  "checkpoint_dir": "../work/state-machine-time/checkpoints",
+  "budget": {
+    "max_total_time_sec": 3,
+    "max_executions": 100000000,
+    "rss_limit_mb": 512,
+    "input_timeout_sec": 5
+  },
+  "extra_fuzzer_args": []
+}

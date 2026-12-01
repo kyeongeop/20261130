@@ -1,0 +1,10 @@
+# Build trees
+/build/
+
+# Fuzzing campaign working data (corpus, artifacts, checkpoints, logs)
+/work/
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*~
