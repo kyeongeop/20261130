@@ -1,0 +1,15 @@
+{
+  "rules": [
+    {
+      "id": "login-failure",
+      "description": "A failed login message must remain detectable.",
+      "matchers": [
+        {
+          "path": "event.message",
+          "op": "contains",
+          "value": "login failed"
+        }
+      ]
+    }
+  ]
+}

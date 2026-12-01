@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "field_replacements": [
+    {
+      "id": "actor-email",
+      "path": "actor.email",
+      "replacement": "[EMAIL]"
+    },
+    {
+      "id": "network-ip",
+      "paths": ["network.source_ip", "network.dest_ip"],
+      "replacement": "[IP]"
+    }
+  ],
+  "token_masks": [
+    {
+      "id": "auth-token",
+      "path": "auth.token",
+      "keep_prefix": 3,
+      "keep_suffix": 2
+    },
+    {
+      "id": "message-credentials",
+      "path": "event.message",
+      "pattern": "(?i)(?:token|api_key)=([A-Za-z0-9._-]{6,})",
+      "keep_prefix": 2,
+      "keep_suffix": 2
+    }
+  ],
+  "context_exceptions": [
+    {
+      "id": "documentation-domain",
+      "path": "actor.email",
+      "pattern": "@example\\.(com|test)$",
+      "reason": "documentation domains are not user data"
+    },
+    {
+      "id": "fixture-token",
+      "path": "event.message",
+      "scope": "match",
+      "pattern": "token=test-[A-Za-z0-9]+",
+      "when": [
+        {
+          "path": "event.env",
+          "equals": "test"
+        }
+      ],
+      "reason": "fixture tokens only appear in the test environment"
+    }
+  ]
+}

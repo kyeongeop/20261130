@@ -1,0 +1,42 @@
+{
+  "samples": [
+    {
+      "id": "prod-login",
+      "rule_id": "login-failure",
+      "expected_match": true,
+      "data": {
+        "actor": {
+          "email": "alice@corp.example"
+        },
+        "auth": {
+          "token": "tok_live_abcdef123456"
+        },
+        "network": {
+          "source_ip": "203.0.113.10",
+          "dest_ip": "10.0.0.8"
+        },
+        "event": {
+          "env": "prod",
+          "message": "login failed token=prod-abcdef123 api_key=secretXYZ"
+        }
+      }
+    },
+    {
+      "id": "test-login",
+      "rule_id": "login-failure",
+      "expected_match": true,
+      "data": {
+        "actor": {
+          "email": "bob@example.com"
+        },
+        "auth": {
+          "token": "tok_test_987654321"
+        },
+        "event": {
+          "env": "test",
+          "message": "login failed token=test-abcdef123"
+        }
+      }
+    }
+  ]
+}
