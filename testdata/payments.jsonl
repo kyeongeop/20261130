@@ -1,0 +1,4 @@
+{"event":"login","user":"alice","phone":"13800138000","email":"alice@example.com","card_number":"6222021234567890123"}
+{"event":"purchase","user":"bob","amount":1299,"card_number":"6222020987654321098"}
+plain diagnostic line without json
+{"event":"logout","user":"alice"}

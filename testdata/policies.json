@@ -1,0 +1,22 @@
+{
+  "tenants": [
+    {
+      "tenant_id": "team-payments",
+      "retention_days": 30,
+      "fields": [
+        {"field": "card_number", "action": "redact"},
+        {"field": "phone", "action": "mask", "keep_tail": 4},
+        {"field": "email", "action": "hash"}
+      ]
+    },
+    {
+      "tenant_id": "team-health",
+      "retention_days": 7,
+      "fields": [
+        {"field": "patient_name", "action": "redact"},
+        {"field": "mrn", "action": "hash"},
+        {"field": "phone", "action": "redact"}
+      ]
+    }
+  ]
+}
