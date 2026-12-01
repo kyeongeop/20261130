@@ -1,0 +1,226 @@
+{
+  "people": [
+    {
+      "id": "alice",
+      "name": "Alice Chen",
+      "email": "alice@example.com",
+      "team": "platform",
+      "active": true
+    },
+    {
+      "id": "bob",
+      "name": "Bob Liu",
+      "email": "bob@example.com",
+      "team": "platform",
+      "active": true
+    },
+    {
+      "id": "carol",
+      "name": "Carol Wu",
+      "email": "carol@example.com",
+      "team": "platform",
+      "active": true
+    },
+    {
+      "id": "dave",
+      "name": "Dave Zhang",
+      "email": "dave@example.com",
+      "team": "payments",
+      "active": true
+    },
+    {
+      "id": "erin",
+      "name": "Erin Park",
+      "email": "erin@example.com",
+      "team": "frontend",
+      "active": true
+    },
+    {
+      "id": "frank",
+      "name": "Frank Sun",
+      "email": "frank@example.com",
+      "team": "frontend",
+      "active": true
+    },
+    {
+      "id": "grace",
+      "name": "Grace Lin",
+      "email": "grace@example.com",
+      "team": "platform",
+      "active": false
+    }
+  ],
+  "repositories": [
+    {
+      "name": "checkout-api",
+      "owning_team": "platform",
+      "packages": ["requests", "urllib3", "fastapi"]
+    },
+    {
+      "name": "shared-libs",
+      "owning_team": "platform",
+      "packages": ["requests", "cryptography"]
+    },
+    {
+      "name": "checkout-web",
+      "owning_team": "frontend",
+      "packages": ["lodash", "react"]
+    },
+    {
+      "name": "billing-worker",
+      "owning_team": "payments",
+      "packages": ["stripe", "requests"]
+    }
+  ],
+  "maintenance": [
+    {
+      "id": "m-001",
+      "person_id": "alice",
+      "repository": "checkout-api",
+      "package": "requests",
+      "action": "fix",
+      "occurred_at": "2026-11-28T09:30:00Z"
+    },
+    {
+      "id": "m-002",
+      "person_id": "alice",
+      "repository": "checkout-api",
+      "package": "requests",
+      "action": "fix",
+      "occurred_at": "2026-10-30T14:00:00Z"
+    },
+    {
+      "id": "m-003",
+      "person_id": "alice",
+      "repository": "checkout-api",
+      "package": "urllib3",
+      "action": "commit",
+      "occurred_at": "2026-11-20T11:00:00Z"
+    },
+    {
+      "id": "m-004",
+      "person_id": "bob",
+      "repository": "checkout-api",
+      "package": "fastapi",
+      "action": "fix",
+      "occurred_at": "2026-11-10T08:15:00Z"
+    },
+    {
+      "id": "m-005",
+      "person_id": "bob",
+      "repository": "shared-libs",
+      "package": "requests",
+      "action": "commit",
+      "occurred_at": "2026-09-01T16:20:00Z"
+    },
+    {
+      "id": "m-006",
+      "person_id": "carol",
+      "repository": "shared-libs",
+      "package": "requests",
+      "action": "review",
+      "occurred_at": "2026-11-25T10:45:00Z"
+    },
+    {
+      "id": "m-007",
+      "person_id": "carol",
+      "repository": "shared-libs",
+      "package": "cryptography",
+      "action": "fix",
+      "occurred_at": "2026-11-12T13:10:00Z"
+    },
+    {
+      "id": "m-008",
+      "person_id": "dave",
+      "repository": "billing-worker",
+      "package": "requests",
+      "action": "fix",
+      "occurred_at": "2026-11-26T07:40:00Z"
+    },
+    {
+      "id": "m-009",
+      "person_id": "dave",
+      "repository": "billing-worker",
+      "package": "stripe",
+      "action": "maintenance",
+      "occurred_at": "2026-11-15T17:00:00Z"
+    },
+    {
+      "id": "m-010",
+      "person_id": "erin",
+      "repository": "checkout-web",
+      "package": "lodash",
+      "action": "fix",
+      "occurred_at": "2026-11-29T12:00:00Z"
+    },
+    {
+      "id": "m-011",
+      "person_id": "erin",
+      "repository": "checkout-web",
+      "package": "lodash",
+      "action": "review",
+      "occurred_at": "2026-11-22T15:30:00Z"
+    },
+    {
+      "id": "m-012",
+      "person_id": "frank",
+      "repository": "checkout-web",
+      "package": "react",
+      "action": "commit",
+      "occurred_at": "2026-11-18T09:00:00Z"
+    },
+    {
+      "id": "m-013",
+      "person_id": "frank",
+      "repository": "checkout-web",
+      "package": "lodash",
+      "action": "commit",
+      "occurred_at": "2026-08-20T10:00:00Z"
+    }
+  ],
+  "cases": [
+    {
+      "id": "CVE-2026-1001",
+      "title": "requests request smuggling",
+      "package": "requests",
+      "repository": "checkout-api",
+      "owning_team": "platform",
+      "status": "open",
+      "assignee_id": "bob"
+    },
+    {
+      "id": "CVE-2026-1002",
+      "title": "lodash prototype pollution",
+      "package": "lodash",
+      "repository": "checkout-web",
+      "owning_team": "frontend",
+      "status": "open",
+      "assignee_id": "frank"
+    },
+    {
+      "id": "CVE-2026-1003",
+      "title": "requests cookie leakage",
+      "package": "requests",
+      "repository": "shared-libs",
+      "owning_team": "platform",
+      "status": "open"
+    },
+    {
+      "id": "CVE-2026-1004",
+      "title": "requests proxy authorization",
+      "package": "requests",
+      "repository": "billing-worker",
+      "owning_team": "payments",
+      "status": "open"
+    },
+    {
+      "id": "CVE-2026-1005",
+      "title": "cryptography padding oracle",
+      "package": "cryptography",
+      "repository": "shared-libs",
+      "owning_team": "platform",
+      "status": "open"
+    }
+  ]
+}
+
