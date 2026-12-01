@@ -1,0 +1,27 @@
+[project]
+name = "vuln-triage-deadline-policy"
+version = "0.1.0"
+description = "漏洞分诊工作台：可配置的修复时限策略（FastAPI + SQLite）"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+ignore = ["B008"]
