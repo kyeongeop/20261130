@@ -1,0 +1,13 @@
+[
+  {
+    "ticket_id": "TKT-2026-1001",
+    "case_no": "VUL-2026-001",
+    "title": "订单查询接口 SQL 注入",
+    "owner": "张伟",
+    "deadline": "2026-12-10",
+    "status": "in_progress",
+    "evidence_number": "EVD-2026-001",
+    "revision": 7,
+    "updated_at": "2026-11-29T09:00:00.000+00:00"
+  }
+]
