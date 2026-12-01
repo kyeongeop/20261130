@@ -1,0 +1,131 @@
+Start testing: Dec 01 10:10 CST
+----------------------------------------------------------
+1/8 Testing: sha256_known_answer
+1/8 Test: sha256_known_answer
+Command: "/usr/bin/sh" "/home/hj/userfeedback3/uid6-0040/tests/sha256_known_answer.sh" "/home/hj/userfeedback3/uid6-0040/build-release/fwctl" "/home/hj/userfeedback3/uid6-0040/tests"
+Directory: /home/hj/userfeedback3/uid6-0040/build-release/tests
+"sha256_known_answer" start time: Dec 01 10:10 CST
+Output:
+----------------------------------------------------------
+PASS: sha256_known_answer
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"sha256_known_answer" end time: Dec 01 10:10 CST
+"sha256_known_answer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/8 Testing: ingest_known_archive
+2/8 Test: ingest_known_archive
+Command: "/usr/bin/sh" "/home/hj/userfeedback3/uid6-0040/tests/ingest_known_archive.sh" "/home/hj/userfeedback3/uid6-0040/build-release/fwctl" "/home/hj/userfeedback3/uid6-0040/tests"
+Directory: /home/hj/userfeedback3/uid6-0040/build-release/tests
+"ingest_known_archive" start time: Dec 01 10:10 CST
+Output:
+----------------------------------------------------------
+PASS: ingest_known_archive
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"ingest_known_archive" end time: Dec 01 10:10 CST
+"ingest_known_archive" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/8 Testing: unknown_format_degraded
+3/8 Test: unknown_format_degraded
+Command: "/usr/bin/sh" "/home/hj/userfeedback3/uid6-0040/tests/unknown_format_degraded.sh" "/home/hj/userfeedback3/uid6-0040/build-release/fwctl" "/home/hj/userfeedback3/uid6-0040/tests"
+Directory: /home/hj/userfeedback3/uid6-0040/build-release/tests
+"unknown_format_degraded" start time: Dec 01 10:10 CST
+Output:
+----------------------------------------------------------
+PASS: unknown_format_degraded
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"unknown_format_degraded" end time: Dec 01 10:10 CST
+"unknown_format_degraded" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/8 Testing: manual_retry_offset
+4/8 Test: manual_retry_offset
+Command: "/usr/bin/sh" "/home/hj/userfeedback3/uid6-0040/tests/manual_retry_offset.sh" "/home/hj/userfeedback3/uid6-0040/build-release/fwctl" "/home/hj/userfeedback3/uid6-0040/tests"
+Directory: /home/hj/userfeedback3/uid6-0040/build-release/tests
+"manual_retry_offset" start time: Dec 01 10:10 CST
+Output:
+----------------------------------------------------------
+PASS: manual_retry_offset
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"manual_retry_offset" end time: Dec 01 10:10 CST
+"manual_retry_offset" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/8 Testing: failed_retry_preserves_evidence
+5/8 Test: failed_retry_preserves_evidence
+Command: "/usr/bin/sh" "/home/hj/userfeedback3/uid6-0040/tests/failed_retry_preserves_evidence.sh" "/home/hj/userfeedback3/uid6-0040/build-release/fwctl" "/home/hj/userfeedback3/uid6-0040/tests"
+Directory: /home/hj/userfeedback3/uid6-0040/build-release/tests
+"failed_retry_preserves_evidence" start time: Dec 01 10:10 CST
+Output:
+----------------------------------------------------------
+PASS: failed_retry_preserves_evidence
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"failed_retry_preserves_evidence" end time: Dec 01 10:10 CST
+"failed_retry_preserves_evidence" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/8 Testing: segment_hashes
+6/8 Test: segment_hashes
+Command: "/usr/bin/sh" "/home/hj/userfeedback3/uid6-0040/tests/segment_hashes.sh" "/home/hj/userfeedback3/uid6-0040/build-release/fwctl" "/home/hj/userfeedback3/uid6-0040/tests"
+Directory: /home/hj/userfeedback3/uid6-0040/build-release/tests
+"segment_hashes" start time: Dec 01 10:10 CST
+Output:
+----------------------------------------------------------
+PASS: segment_hashes
+<end of output>
+Test time =   0.22 sec
+----------------------------------------------------------
+Test Passed.
+"segment_hashes" end time: Dec 01 10:10 CST
+"segment_hashes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/8 Testing: list_formats
+7/8 Test: list_formats
+Command: "/usr/bin/sh" "/home/hj/userfeedback3/uid6-0040/tests/list_formats.sh" "/home/hj/userfeedback3/uid6-0040/build-release/fwctl" "/home/hj/userfeedback3/uid6-0040/tests"
+Directory: /home/hj/userfeedback3/uid6-0040/build-release/tests
+"list_formats" start time: Dec 01 10:10 CST
+Output:
+----------------------------------------------------------
+PASS: list_formats
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"list_formats" end time: Dec 01 10:10 CST
+"list_formats" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/8 Testing: retry_request_validation
+8/8 Test: retry_request_validation
+Command: "/usr/bin/sh" "/home/hj/userfeedback3/uid6-0040/tests/retry_request_validation.sh" "/home/hj/userfeedback3/uid6-0040/build-release/fwctl" "/home/hj/userfeedback3/uid6-0040/tests"
+Directory: /home/hj/userfeedback3/uid6-0040/build-release/tests
+"retry_request_validation" start time: Dec 01 10:10 CST
+Output:
+----------------------------------------------------------
+PASS: retry_request_validation
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"retry_request_validation" end time: Dec 01 10:10 CST
+"retry_request_validation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 01 10:10 CST

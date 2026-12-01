@@ -1,0 +1,2 @@
+/usr/bin/ar qc libfwctl_core.a CMakeFiles/fwctl_core.dir/src/common.cpp.o CMakeFiles/fwctl_core.dir/src/log.cpp.o CMakeFiles/fwctl_core.dir/src/sha256.cpp.o CMakeFiles/fwctl_core.dir/src/json.cpp.o CMakeFiles/fwctl_core.dir/src/probe.cpp.o CMakeFiles/fwctl_core.dir/src/archive_reader.cpp.o CMakeFiles/fwctl_core.dir/src/evidence.cpp.o CMakeFiles/fwctl_core.dir/src/ingest.cpp.o
+/usr/bin/ranlib libfwctl_core.a

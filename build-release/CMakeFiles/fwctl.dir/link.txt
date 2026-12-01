@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/fwctl.dir/link.d CMakeFiles/fwctl.dir/src/main.cpp.o -o fwctl  -Wl,-rpath,/home/hj/.local/libarchive-prefix/lib libfwctl_core.a /home/hj/.local/libarchive-prefix/lib/libarchive.so

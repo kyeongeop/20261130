@@ -1,0 +1,4 @@
+/build/
+/evidence/
+*.o
+*.a

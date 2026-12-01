@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/hj/userfeedback3/uid6-0040/build-release/cmake_install.cmake",
+		"/home/hj/userfeedback3/uid6-0040/build-release/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
