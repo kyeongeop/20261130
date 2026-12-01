@@ -1,0 +1,4 @@
+/build/
+/artifacts/minimize-demo/
+*.attempts.jsonl
+*.report.json
