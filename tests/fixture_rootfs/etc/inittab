@@ -1,0 +1,6 @@
+# /etc/inittab - fixture firmware image
+::sysinit:/etc/init.d/rcS
+::respawn:/sbin/getty -L ttyS0 115200 vt100
+#::respawn:/sbin/debug-shell
+::once:/usr/sbin/factory-reset --check
+::shutdown:/etc/init.d/rcK

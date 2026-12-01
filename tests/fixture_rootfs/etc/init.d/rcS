@@ -1,0 +1,25 @@
+#!/bin/sh
+# System initialization script.
+
+/bin/mount -a
+# /sbin/hwclock -s
+
+. /etc/bootchain.conf
+
+[ -x /sbin/mdev ] && /sbin/mdev -s
+
+if [ "$ENABLE_NET" = "yes" ]; then
+    /etc/init.d/S40network start
+fi
+
+if [ "$ENABLE_VPN" = "yes" ]; then
+    /etc/init.d/S90vpn start
+fi
+
+for i in /etc/rc3.d/S??* ; do
+    $i start
+done
+
+# /etc/init.d/S99telnetd start
+
+/usr/sbin/watchdogd

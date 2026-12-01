@@ -1,0 +1,3 @@
+# cron daemon defaults
+ENABLE_CRON=no
+# ENABLE_CRON=yes
