@@ -1,0 +1,24 @@
+[
+  {
+    "id": "evt-1001",
+    "occurred_at": "2026-11-30T10:00:00Z",
+    "fields": {
+      "source": "external",
+      "content": "customer forwarded: password = hunter2; request urgent review",
+      "department": "finance-payments",
+      "ticket_tag": "P1",
+      "employee_note": "private HR note",
+      "customer_email": "alice@example.test"
+    }
+  },
+  {
+    "id": "evt-1002",
+    "occurred_at": "2026-11-30T10:05:00Z",
+    "fields": {
+      "source": "external",
+      "content": "api token=prod-abc; rotate now",
+      "department": "finance-payments",
+      "ticket_tag": "P2"
+    }
+  }
+]

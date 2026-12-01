@@ -1,0 +1,21 @@
+[
+  {
+    "id": "credential-leak",
+    "version": "2026.11.30-2",
+    "name": "外发凭据泄露",
+    "priority": 95,
+    "match": "all",
+    "conditions": [
+      {
+        "field": "source",
+        "operator": "equals",
+        "value": "external"
+      },
+      {
+        "field": "content",
+        "operator": "regexp",
+        "value": "(?i)token\\s*[:=]\\s*\\S+"
+      }
+    ]
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "credential-leak",
+    "version": "2026.11.30-1",
+    "name": "外发凭据泄露",
+    "priority": 80,
+    "match": "all",
+    "conditions": [
+      {
+        "field": "source",
+        "operator": "equals",
+        "value": "external"
+      },
+      {
+        "field": "content",
+        "operator": "regexp",
+        "value": "(?i)(password|secret)\\s*[:=]\\s*\\S+"
+      },
+      {
+        "field": "department",
+        "operator": "prefix",
+        "value": "fin"
+      },
+      {
+        "field": "ticket_tag",
+        "operator": "contains",
+        "value": "P1"
+      }
+    ]
+  },
+  {
+    "id": "internal-note",
+    "version": "2026.11.30-1",
+    "name": "内部备注检查",
+    "priority": 30,
+    "match": "any",
+    "conditions": [
+      {
+        "field": "employee_note",
+        "operator": "contains",
+        "value": "loan"
+      },
+      {
+        "field": "source",
+        "operator": "exists"
+      }
+    ]
+  }
+]

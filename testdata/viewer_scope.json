@@ -1,0 +1,7 @@
+{
+  "fields": [
+    "source",
+    "content",
+    "ticket_tag"
+  ]
+}
