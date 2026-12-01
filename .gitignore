@@ -1,0 +1,8 @@
+/build/
+/build-*/
+/crashlab-data/
+*.tmp
+crash-*
+leak-*
+timeout-*
+oom-*

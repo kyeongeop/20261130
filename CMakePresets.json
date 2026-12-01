@@ -1,0 +1,30 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "default",
+      "displayName": "Release-ready local build",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build"
+    },
+    {
+      "name": "sanitized",
+      "displayName": "Clang ASan + UBSan + libFuzzer",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-sanitized",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CRASHLAB_ENABLE_FUZZING": "ON",
+        "CRASHLAB_ENABLE_SANITIZERS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "default", "configurePreset": "default" },
+    { "name": "sanitized", "configurePreset": "sanitized" }
+  ],
+  "testPresets": [
+    { "name": "default", "configurePreset": "default", "output": { "outputOnFailure": true } },
+    { "name": "sanitized", "configurePreset": "sanitized", "output": { "outputOnFailure": true } }
+  ]
+}

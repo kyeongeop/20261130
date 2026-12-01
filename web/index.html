@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090d14">
+  <title>CrashLab · 崩溃簇整理</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+    <span class="grid"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="CrashLab 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" role="img">
+          <path d="M8 7h16v5H13v4h9v5h-9v6H8z"/>
+          <path d="M21 21h4v6h-4z" opacity=".45"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>CRASHLAB</strong>
+        <small>local fuzz observatory</small>
+      </span>
+    </a>
+    <div class="topbar-center">
+      <span class="live-dot"></span>
+      <span>本地实验室</span>
+      <span class="slash">/</span>
+      <span class="muted">ASan + UBSan</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="button button-quiet" id="refreshButton" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 6.5V3l-1.9 1.9A7 7 0 1 0 17 10h-2a5 5 0 1 1-1.1-3.1L11.5 9H17V6.5z"/></svg>
+        刷新
+      </button>
+      <button class="button button-primary" id="importButton" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v9m0-9L6.5 5.5M10 2l3.5 3.5M3 12v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+        导入报告
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>CRASH TRIAGE</span><i></i> 签名聚类</p>
+        <h1>把噪声折叠成<br><em>可处理的崩溃簇。</em></h1>
+        <p class="hero-lede">
+          从 ASan / UBSan 报告中提取错误类型、规范化栈帧与输入摘要。
+          相似报告自动归并，错误合并时由你手动拆开。
+        </p>
+      </div>
+      <aside class="signature-card">
+        <div class="signature-card-head">
+          <span class="kicker">SIGNATURE COMPOSITION</span>
+          <span class="formula-tag">FNV-1a</span>
+        </div>
+        <div class="formula" aria-label="签名由错误类型、前六个栈帧和输入摘要组成">
+          <span class="formula-chip chip-error">错误类型</span>
+          <span class="formula-op">×</span>
+          <span class="formula-chip chip-frame">前 6 栈帧</span>
+          <span class="formula-op">×</span>
+          <span class="formula-chip chip-input">输入摘要</span>
+        </div>
+        <p>地址、偏移、绝对路径和多余空白在散列前被归一化。</p>
+        <div class="signature-example">
+          <span>sig</span>
+          <code>8f4a-2c91-0d7e</code>
+          <span class="signature-arrow">→ 1 cluster</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="stats" aria-label="实验室统计">
+      <article class="stat stat-accent">
+        <span class="stat-label">崩溃簇</span>
+        <strong id="statClusters">—</strong>
+        <small>去重后的签名</small>
+        <span class="stat-glyph" aria-hidden="true">⌘</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">总重复次数</span>
+        <strong id="statCrashes">—</strong>
+        <small>所有报告发生次数</small>
+        <span class="stat-glyph" aria-hidden="true">↻</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">原始报告</span>
+        <strong id="statReports">—</strong>
+        <small>已归档的崩溃记录</small>
+        <span class="stat-glyph" aria-hidden="true">#</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">受影响构建</span>
+        <strong id="statBuilds">—</strong>
+        <small id="statBuildHint">跨构建追踪</small>
+        <span class="stat-glyph" aria-hidden="true">◫</span>
+      </article>
+    </section>
+
+    <section class="workbench">
+      <div class="workbench-head">
+        <div>
+          <p class="section-kicker">TRIAGE QUEUE</p>
+          <h2>崩溃簇</h2>
+        </div>
+        <div class="result-count"><strong id="visibleCount">0</strong><span>/</span><span id="totalCount">0</span></div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box" for="searchInput">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+          <input id="searchInput" type="search" autocomplete="off"
+                 placeholder="搜索签名、函数、输入摘要或构建…">
+          <kbd>/</kbd>
+        </label>
+        <label class="select-wrap">
+          <span class="sr-only">错误类型</span>
+          <select id="errorFilter"><option value="">全部错误类型</option></select>
+        </label>
+        <label class="select-wrap">
+          <span class="sr-only">受影响构建</span>
+          <select id="buildFilter"><option value="">全部构建</option></select>
+        </label>
+        <label class="select-wrap select-sort">
+          <span class="sr-only">排序</span>
+          <select id="sortOrder">
+            <option value="repeats">重复次数最多</option>
+            <option value="recent">最近出现</option>
+            <option value="frames">栈帧名称</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="manual-banner" id="manualBanner" hidden>
+        <span class="manual-banner-icon" aria-hidden="true">✦</span>
+        <p><strong>存在人工拆分簇</strong> 自动签名仍保留；恢复后报告会重新按签名归并。</p>
+        <button class="text-button" id="showManualOnly" type="button">只看人工簇</button>
+      </div>
+
+      <div class="cluster-list" id="clusterList" aria-live="polite">
+        <div class="skeleton"></div>
+        <div class="skeleton skeleton-short"></div>
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-mark" aria-hidden="true">∅</div>
+        <h3>没有匹配的崩溃簇</h3>
+        <p>调整搜索词或筛选条件，也可以导入一份新的 ASan 报告。</p>
+        <button class="button button-quiet" id="clearFilters" type="button">清除筛选</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>CrashLab / local-only triage</span>
+    <span id="lastUpdated">等待数据…</span>
+    <span>libFuzzer · ASan · UBSan</span>
+  </footer>
+
+  <dialog class="modal" id="splitDialog">
+    <div class="modal-panel modal-wide">
+      <header class="modal-head">
+        <div>
+          <p class="section-kicker">MANUAL SPLIT</p>
+          <h2>拆分崩溃簇</h2>
+        </div>
+        <button class="icon-button" type="button" data-close="splitDialog" aria-label="关闭">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+        </button>
+      </header>
+      <p class="modal-lede" id="splitLede"></p>
+      <div class="split-meta">
+        <label class="field">
+          <span>新簇名称 <small>可选</small></span>
+          <input id="splitLabel" maxlength="80" placeholder="例如：header parser · 第二个触发路径">
+        </label>
+        <div class="selection-counter">
+          <strong id="selectedCount">0</strong>
+          <span>条已选择</span>
+        </div>
+      </div>
+      <div class="split-list-head">
+        <span>选择要移出的报告</span>
+        <button class="text-button" id="selectAllReports" type="button">全选</button>
+      </div>
+      <div class="split-list" id="splitList"></div>
+      <p class="form-hint" id="splitHint">至少选择 1 条，且不要选择全部报告。</p>
+      <footer class="modal-actions">
+        <button class="button button-quiet" type="button" data-close="splitDialog">取消</button>
+        <button class="button button-primary" id="confirmSplit" type="button" disabled>创建人工簇</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="importDialog">
+    <div class="modal-panel">
+      <header class="modal-head">
+        <div>
+          <p class="section-kicker">INGEST</p>
+          <h2>导入崩溃报告</h2>
+        </div>
+        <button class="icon-button" type="button" data-close="importDialog" aria-label="关闭">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+        </button>
+      </header>
+      <p class="modal-lede">
+        粘贴一或多个 JSON 报告。支持原始 ASan 文本字段
+        <code>rawReport</code>，服务端会解析错误类型与栈帧。
+      </p>
+      <label class="field">
+        <span>报告 JSON</span>
+        <textarea id="importInput" rows="13" spellcheck="false"
+          placeholder='{"build":"asan-linux-1855","errorType":"heap-buffer-overflow","stackFrames":["#0 0x... in parse_header /src/parser.cpp:84"],"inputSummary":"POST /api/items [63B]","input":"POST /api/items ..."}'></textarea>
+      </label>
+      <p class="form-hint" id="importHint">也可以粘贴报告数组。相同签名会归入现有簇。</p>
+      <footer class="modal-actions">
+        <button class="text-button" id="loadExample" type="button">填入示例</button>
+        <span class="action-spacer"></span>
+        <button class="button button-quiet" type="button" data-close="importDialog">取消</button>
+        <button class="button button-primary" id="confirmImport" type="button">导入并聚类</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
