@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}修复证据与关闭 · {{ vulnerability.key }}{% endblock %}
+{% block content %}
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="/">工作台</a>
+    <a href="/vulnerabilities/{{ vulnerability.id }}">{{ vulnerability.key }}</a>
+    <span>修复证据与关闭</span>
+  </nav>
+
+  <section class="hero closure-heading">
+    <div>
+      <p class="eyebrow">Evidence-based closure</p>
+      <h1>{{ vulnerability.title }}</h1>
+      <div class="badge-row">
+        <span class="badge status-{{ vulnerability.status }}">{{ status_labels[vulnerability.status] }}</span>
+        <span class="badge severity-{{ vulnerability.severity }}">{{ severity_labels[vulnerability.severity] }}</span>
+      </div>
+    </div>
+    <div class="closure-rule">
+      <strong>4 类证据缺一不可</strong>
+      <span>提交、回归测试、发布版本、验证人</span>
+    </div>
+  </section>
+
+  {% if notice %}
+    <div class="notice" role="status">{{ notice }}</div>
+  {% endif %}
+  {% if error %}
+    <div class="alert" role="alert">{{ error }}</div>
+  {% endif %}
+
+  {% if vulnerability.status == "closed" %}
+    <div class="notice">
+      <strong>该漏洞已关闭。</strong>
+      闭环证据已冻结，关闭时间：{{ vulnerability.closed_at }}。
+    </div>
+  {% elif snapshot.complete %}
+    <div class="notice">
+      <strong>四类证据已齐备。</strong>
+      提交闭环后漏洞将直接关闭。
+    </div>
+  {% else %}
+    <div class="alert warning">
+      <strong>修复证据尚未闭环。</strong>
+      缺少{% for kind in snapshot.missing %}{{ evidence_labels[kind] }}{% if not loop.last %}、{% endif %}{% endfor %}；
+      现在提交只能进入待复核，不能直接关闭。
+    </div>
+  {% endif %}
+
+  <div class="closure-layout">
+    <div class="closure-main">
+      <section class="panel">
+        <header class="panel-head">
+          <div>
+            <h2>修复证据区</h2>
+            <p class="subtle">同类证据可以添加多条，最终合并为同一个闭环材料包。</p>
+          </div>
+          <span class="badge status-open">{{ evidence|length }} 条证据</span>
+        </header>
+        <div class="panel-body evidence-stack">
+          {% for kind in evidence_kinds %}
+            {% set items = snapshot.grouped[kind] %}
+            <section class="evidence-section {% if not items %}missing{% endif %}" id="evidence-{{ kind }}">
+              <header class="evidence-section-head">
+                <div>
+                  <span class="evidence-order">0{{ loop.index }}</span>
+                  <div>
+                    <h3>{{ evidence_labels[kind] }}</h3>
+                    <p>{{ evidence_hints[kind] }}</p>
+                  </div>
+                </div>
+                <span class="badge {% if items %}status-closed{% else %}status-pending_review{% endif %}">
+                  {% if items %}已提供 {{ items|length }} 条{% else %}缺失{% endif %}
+                </span>
+              </header>
+
+              {% if items %}
+                <ol class="evidence-list">
+                  {% for item in items %}
+                    <li>
+                      <span class="evidence-index">{{ loop.index }}</span>
+                      <div class="evidence-copy">
+                        {% if item.reference.startswith("http://") or item.reference.startswith("https://") %}
+                          <a href="{{ item.reference }}" target="_blank" rel="noreferrer">{{ item.reference }}</a>
+                        {% else %}
+                          <code>{{ item.reference }}</code>
+                        {% endif %}
+                        {% if item.detail %}<p>{{ item.detail }}</p>{% endif %}
+                        <span class="subtle">{{ item.created_at }}</span>
+                      </div>
+                    </li>
+                  {% endfor %}
+                </ol>
+              {% else %}
+                <p class="empty-evidence">尚未提供 {{ evidence_labels[kind] }}，闭环判定不会通过。</p>
+              {% endif %}
+            </section>
+          {% endfor %}
+        </div>
+      </section>
+
+      {% if vulnerability.status != "closed" %}
+        <section class="panel" style="margin-top: 18px;">
+          <header class="panel-head">
+            <div>
+              <h2>追加一条证据</h2>
+              <p class="subtle">每次提交一条，可以连续补充多提交、多测试或多验证人。</p>
+            </div>
+          </header>
+          <form class="panel-body evidence-form" method="post" action="/vulnerabilities/{{ vulnerability.id }}/evidence">
+            <div class="field">
+              <label for="kind">证据类型</label>
+              <select id="kind" name="kind" required>
+                {% for kind in evidence_kinds %}
+                  <option value="{{ kind }}">{{ evidence_labels[kind] }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="reference">证据内容</label>
+              <input id="reference" name="reference" type="text" maxlength="500" required
+                     placeholder="提交 SHA / 测试用例 / 版本号 / 验证人">
+            </div>
+            <div class="field field-wide">
+              <label for="detail">补充说明 <span class="subtle">可选</span></label>
+              <textarea id="detail" name="detail" maxlength="2000" rows="3"
+                        placeholder="说明证据如何证明漏洞已修复，或记录复测范围。"></textarea>
+            </div>
+            <div class="field-wide">
+              <button class="button" type="submit">加入修复证据</button>
+            </div>
+          </form>
+        </section>
+      {% endif %}
+    </div>
+
+    <aside class="closure-side">
+      <section class="panel decision-card">
+        <header class="panel-head">
+          <div>
+            <p class="eyebrow">Closure gate</p>
+            <h2>闭环判定</h2>
+          </div>
+          <span class="decision-score">{{ 4 - snapshot.missing|length }}/4</span>
+        </header>
+        <div class="panel-body">
+          <ul class="checklist">
+            {% for kind in evidence_kinds %}
+              <li>
+                <span>{{ evidence_labels[kind] }}</span>
+                {% if snapshot.counts[kind] %}
+                  <span class="present">{{ snapshot.counts[kind] }} 条 ✓</span>
+                {% else %}
+                  <span class="absent">缺失</span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+
+          {% if vulnerability.status == "closed" %}
+            <div class="decision-result success">
+              <strong>闭环完成</strong>
+              <span>关闭于 {{ vulnerability.closed_at }}</span>
+            </div>
+          {% else %}
+            <form class="decision-form" method="post" action="/vulnerabilities/{{ vulnerability.id }}/closure">
+              <div class="field">
+                <label for="decision_note">复核说明 <span class="subtle">可选</span></label>
+                <textarea id="decision_note" name="decision_note" maxlength="2000" rows="3"
+                          placeholder="记录提交人、复测环境或剩余风险。"></textarea>
+              </div>
+              {% if snapshot.complete %}
+                <button class="button" type="submit">证据齐全，关闭漏洞</button>
+                <p class="decision-help">系统将复核四类证据并直接关闭。</p>
+              {% else %}
+                <button class="button warning" type="submit">提交待复核</button>
+                <p class="decision-help warning-text">证据缺失，提交后状态只会变为待复核。</p>
+              {% endif %}
+            </form>
+          {% endif %}
+        </div>
+      </section>
+
+      {% if reviews %}
+        <section class="panel review-card">
+          <header class="panel-head">
+            <h2>复核记录</h2>
+          </header>
+          <div class="panel-body">
+            <ol class="review-list">
+              {% for review in reviews %}
+                <li>
+                  <span class="review-dot {% if review.outcome == 'closed' %}success{% endif %}"></span>
+                  <div>
+                    <strong>{{ "证据闭环，漏洞关闭" if review.outcome == "closed" else "证据不完整，进入待复核" }}</strong>
+                    {% if review.missing_kinds %}
+                      <p class="subtle">缺失：{% for kind in review.missing_kinds %}{{ evidence_labels[kind] }}{% if not loop.last %}、{% endif %}{% endfor %}</p>
+                    {% endif %}
+                    {% if review.note %}<p>{{ review.note }}</p>{% endif %}
+                    <span class="subtle">{{ review.created_at }}</span>
+                  </div>
+                </li>
+              {% endfor %}
+            </ol>
+          </div>
+        </section>
+      {% endif %}
+    </aside>
+  </div>
+{% endblock %}

@@ -1,0 +1,77 @@
+[
+  {
+    "key": "VULN-2026-001",
+    "title": "下载服务存在 SSRF，可访问云元数据接口",
+    "severity": "critical",
+    "status": "open",
+    "summary": "用户可控的下载地址未限制内网目标，攻击者可以读取实例元数据。",
+    "assignee": "林澈",
+    "created_at": "2026-11-21T02:15:00+00:00",
+    "evidence": []
+  },
+  {
+    "key": "VULN-2026-002",
+    "title": "审计日志查询未校验租户边界",
+    "severity": "high",
+    "status": "pending_review",
+    "summary": "查询参数中的租户 ID 可直接覆盖会话租户，导致跨租户读取审计日志。",
+    "assignee": "周宁",
+    "created_at": "2026-11-23T08:40:00+00:00",
+    "evidence": [
+      {
+        "kind": "commit",
+        "reference": "https://git.example.com/platform/audit/commit/8a41c9e",
+        "detail": "查询层强制使用会话租户，并移除外部 tenant_id 参数。",
+        "created_at": "2026-11-24T03:12:00+00:00"
+      },
+      {
+        "kind": "regression_test",
+        "reference": "tests/audit/test_tenant_scope.py::test_cross_tenant_query_is_denied",
+        "detail": "覆盖攻击者伪造 tenant_id 的跨租户查询。",
+        "created_at": "2026-11-24T03:20:00+00:00"
+      }
+    ]
+  },
+  {
+    "key": "VULN-2026-003",
+    "title": "文件预览接口可通过 SVG 触发存储型 XSS",
+    "severity": "medium",
+    "status": "closed",
+    "summary": "SVG 预览以内联方式返回，未设置隔离响应头，恶意脚本可在主域执行。",
+    "assignee": "沈岚",
+    "created_at": "2026-11-18T06:05:00+00:00",
+    "closed_at": "2026-11-22T11:30:00+00:00",
+    "evidence": [
+      {
+        "kind": "commit",
+        "reference": "https://git.example.com/platform/files/commit/1c77ab2",
+        "detail": "预览响应增加 Content-Disposition: attachment 与独立 sandbox 源。",
+        "created_at": "2026-11-19T01:30:00+00:00"
+      },
+      {
+        "kind": "commit",
+        "reference": "https://git.example.com/platform/files/commit/2de95f0",
+        "detail": "补充 SVG MIME 类型与脚本内容检测。",
+        "created_at": "2026-11-19T02:05:00+00:00"
+      },
+      {
+        "kind": "regression_test",
+        "reference": "tests/files/test_preview_security.py::test_svg_is_not_rendered_inline",
+        "detail": "浏览器安全测试覆盖内联执行路径。",
+        "created_at": "2026-11-19T02:10:00+00:00"
+      },
+      {
+        "kind": "release_version",
+        "reference": "files-service v2.8.1",
+        "detail": "2026-11-21 完成灰度，11-22 全量发布。",
+        "created_at": "2026-11-22T02:00:00+00:00"
+      },
+      {
+        "kind": "verifier",
+        "reference": "安全验证组 / 陈一帆",
+        "detail": "在预发与生产各完成一次复测，原利用链失效。",
+        "created_at": "2026-11-22T11:25:00+00:00"
+      }
+    ]
+  }
+]

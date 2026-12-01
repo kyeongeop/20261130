@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}{{ vulnerability.key }} · 漏洞分诊工作台{% endblock %}
+{% block content %}
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="/">工作台</a>
+    <span>{{ vulnerability.key }}</span>
+  </nav>
+
+  <section class="detail-heading">
+    <div>
+      <p class="eyebrow">Triage detail</p>
+      <h1>{{ vulnerability.title }}</h1>
+      <div class="badge-row">
+        <span class="badge status-{{ vulnerability.status }}">{{ status_labels[vulnerability.status] }}</span>
+        <span class="badge severity-{{ vulnerability.severity }}">{{ severity_labels[vulnerability.severity] }}</span>
+        <span class="badge status-open">{{ vulnerability.key }}</span>
+      </div>
+    </div>
+    <div class="button-row">
+      <a class="button" href="/vulnerabilities/{{ vulnerability.id }}/close">
+        {% if vulnerability.status == "closed" %}查看闭环材料{% else %}进入修复证据区{% endif %}
+      </a>
+    </div>
+  </section>
+
+  <div class="summary">
+    <p>{{ vulnerability.summary or "暂无漏洞摘要。" }}</p>
+  </div>
+
+  <section class="panel">
+    <header class="panel-head">
+      <h2>分诊信息</h2>
+    </header>
+    <div class="panel-body">
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span>首次报告</span>
+          <strong>{{ vulnerability.created_at }}</strong>
+        </div>
+        <div class="meta-item">
+          <span>责任人</span>
+          <strong>{{ vulnerability.assignee or "未分配" }}</strong>
+        </div>
+        <div class="meta-item">
+          <span>最近更新</span>
+          <strong>{{ vulnerability.updated_at }}</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top: 18px;">
+    <header class="panel-head">
+      <div>
+        <h2>修复证据概览</h2>
+        <p class="subtle">{{ evidence|length }} 条证据，{{ 4 - snapshot.missing|length }}/4 类已覆盖</p>
+      </div>
+      <a class="button secondary" href="/vulnerabilities/{{ vulnerability.id }}/close">管理证据</a>
+    </header>
+    <div class="panel-body">
+      <div class="evidence-grid">
+        {% for kind in evidence_kinds %}
+          {% set items = snapshot.grouped[kind] %}
+          <article class="evidence-card {% if not items %}missing{% endif %}">
+            <header>
+              <h3>{{ evidence_labels[kind] }}</h3>
+              <span class="{% if items %}check{% else %}cross{% endif %}">{% if items %}已提供{% else %}缺失{% endif %}</span>
+            </header>
+            <p>
+              {% if items %}
+                {{ items|length }} 条，最新：{{ items[-1].reference }}
+              {% else %}
+                {{ evidence_hints[kind] }}
+              {% endif %}
+            </p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% if reviews %}
+    <section class="panel" style="margin-top: 18px;">
+      <header class="panel-head">
+        <h2>闭环记录</h2>
+      </header>
+      <div class="panel-body">
+        <ul class="checklist">
+          {% for review in reviews %}
+            <li>
+              <span>
+                <strong>{{ "已关闭" if review.outcome == "closed" else "提交待复核" }}</strong>
+                {% if review.note %}<span class="muted"> · {{ review.note }}</span>{% endif %}
+              </span>
+              <span class="subtle">{{ review.created_at }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

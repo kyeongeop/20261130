@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}漏洞分诊工作台{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Vulnerability operations</p>
+      <h1>漏洞分诊工作台</h1>
+      <p>先判断风险，再用可核验的提交、回归测试、发布版本和验证人记录完成修复闭环。</p>
+    </div>
+    <a class="button secondary" href="#vulnerability-list">查看全部漏洞</a>
+  </section>
+
+  <section class="metric-grid" aria-label="漏洞状态概览">
+    <div class="metric">
+      <span>全部漏洞</span>
+      <strong>{{ total }}</strong>
+    </div>
+    <div class="metric">
+      <span>待修复</span>
+      <strong>{{ counts.open }}</strong>
+    </div>
+    <div class="metric pending">
+      <span>待复核</span>
+      <strong>{{ counts.pending_review }}</strong>
+    </div>
+    <div class="metric closed">
+      <span>已关闭</span>
+      <strong>{{ counts.closed }}</strong>
+    </div>
+  </section>
+
+  <section class="panel" id="vulnerability-list">
+    <header class="panel-head">
+      <div>
+        <h2>漏洞队列</h2>
+        <p class="subtle">证据不足的漏洞只能进入待复核，不会被直接关闭。</p>
+      </div>
+      <span class="badge status-open">{{ total }} 条记录</span>
+    </header>
+    {% if vulnerabilities %}
+      <div class="table-wrap">
+        <table class="vuln-table">
+          <thead>
+            <tr>
+              <th>漏洞</th>
+              <th>严重程度</th>
+              <th>状态</th>
+              <th>修复证据</th>
+              <th>负责人</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for vulnerability in vulnerabilities %}
+              <tr>
+                <td>
+                  <span class="vuln-key">{{ vulnerability.key }}</span>
+                  <a class="vuln-title" href="/vulnerabilities/{{ vulnerability.id }}">{{ vulnerability.title }}</a>
+                </td>
+                <td>
+                  <span class="badge severity-{{ vulnerability.severity }}">{{ severity_labels[vulnerability.severity] }}</span>
+                </td>
+                <td>
+                  <span class="badge status-{{ vulnerability.status }}">{{ status_labels[vulnerability.status] }}</span>
+                </td>
+                <td>
+                  <div class="progress {% if vulnerability.evidence_kind_count == 4 %}complete{% endif %}">
+                    <div class="progress-bar"><span style="width: {{ vulnerability.evidence_kind_count * 25 }}%"></span></div>
+                    <span>{{ vulnerability.evidence_kind_count }}/4</span>
+                  </div>
+                </td>
+                <td>{{ vulnerability.assignee or "未分配" }}</td>
+                <td>
+                  <a class="button secondary" href="/vulnerabilities/{{ vulnerability.id }}/close">
+                    {% if vulnerability.status == "closed" %}查看闭环{% else %}处理闭环{% endif %}
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="panel-body">
+        <p class="muted">当前没有漏洞记录。</p>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}
