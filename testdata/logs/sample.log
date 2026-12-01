@@ -1,0 +1,8 @@
+# debug dump generated for compliance demo
+2026-12-01T09:00:01Z user=alice phone=13812345678 login from 10.0.0.5
+2026-12-01T09:01:12Z notify alice@example.com about order 42
+2026-12-01T09:02:33Z card payment 6222021234567890123 amount 99.5
+
+# the line below must be skipped by the skip pattern
+# raw token: AKIAEXAMPLESECRETOKEN1234567890
+2026-12-01T09:04:00Z user=bob phone=15900001111 card 6225880000000004

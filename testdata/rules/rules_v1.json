@@ -1,0 +1,22 @@
+{
+  "version": "rules-2026.12.01",
+  "description": "demo desensitization rules: phone, email and bank card numbers",
+  "skip_pattern": "^#",
+  "rules": [
+    {
+      "id": "phone-cn",
+      "pattern": "\\b1[3-9]\\d{9}\\b",
+      "replacement": "[PHONE]"
+    },
+    {
+      "id": "email",
+      "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+      "replacement": "[EMAIL]"
+    },
+    {
+      "id": "bank-card",
+      "pattern": "\\b\\d{16,19}\\b",
+      "replacement": "[CARD]"
+    }
+  ]
+}

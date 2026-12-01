@@ -1,0 +1,8 @@
+# local run artifacts
+/bin/
+*.out
+audit/
+
+# editor/OS noise
+.DS_Store
+*.swp
