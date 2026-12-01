@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>密钥轮换控制台 - 依赖关系图</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+  header { padding: 16px 24px; background: #1e293b; border-bottom: 1px solid #334155; }
+  h1 { font-size: 18px; margin: 0; }
+  main { padding: 24px; display: grid; gap: 20px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  button, input, select { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid #475569; }
+  button { background: #2563eb; color: #fff; cursor: pointer; }
+  button.secondary { background: #475569; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #334155; vertical-align: top; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+  .direct { background: #7f1d1d; }
+  .cache { background: #78350f; }
+  .derived { background: #14532d; }
+  .unknown { background: #581c87; }
+  .known { background: #1e3a8a; }
+  pre { white-space: pre-wrap; word-break: break-all; margin: 0; font-size: 12px; }
+  #status { font-size: 13px; color: #94a3b8; }
+</style>
+</head>
+<body>
+<header><h1>密钥轮换控制台 · 依赖关系图</h1></header>
+<main>
+  <section class="card">
+    <div class="row">
+      <button onclick="loadGraph()">刷新依赖图</button>
+      <input id="secret" placeholder="输入待轮换密钥名，如 master-signing-key">
+      <button onclick="loadImpact()">计算轮换影响</button>
+      <button class="secondary" onclick="resetStore()">清空证据</button>
+    </div>
+    <p id="status"></p>
+  </section>
+  <section class="card">
+    <h2>服务节点（unknown 不会被自动排除）</h2>
+    <table><thead><tr><th>服务</th><th>状态</th><th>证据来源</th><th>关联密钥</th><th>unknown 原因</th></tr></thead>
+    <tbody id="services"></tbody></table>
+  </section>
+  <section class="card">
+    <h2>服务 → 密钥依赖边</h2>
+    <table><thead><tr><th>服务</th><th>密钥</th><th>主要用法</th><th>全部用法</th><th>状态</th><th>缓存/派生细节</th></tr></thead>
+    <tbody id="edges"></tbody></table>
+  </section>
+  <section class="card">
+    <h2>派生链与轮换影响</h2>
+    <pre id="impact">点击“计算轮换影响”查看爆炸半径（含 unknown 服务与派生密钥）。</pre>
+  </section>
+</main>
+<script>
+async function getJSON(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error((await res.json()).error || res.status);
+  return res.json();
+}
+function tag(cls, text) { return '<span class="tag ' + cls + '">' + text + '</span>'; }
+async function loadGraph() {
+  const g = await getJSON('/api/graph');
+  document.getElementById('status').textContent =
+    '生成于 ' + g.generated_at + ' · 服务 ' + g.services.length + ' · 密钥 ' +
+    g.secrets.length + ' · unknown 服务 ' + g.unknown_count;
+  document.getElementById('services').innerHTML = g.services.map(s =>
+    '<tr><td>' + s.name + '</td><td>' + tag(s.status, s.status) + '</td><td>' +
+    s.sources.join(', ') + '</td><td>' + s.secrets.join(', ') + '</td><td>' +
+    (s.unknown_reasons || []).join('；') + '</td></tr>').join('');
+  document.getElementById('edges').innerHTML = g.edges.map(e =>
+    '<tr><td>' + e.service + '</td><td>' + e.secret + '</td><td>' +
+    tag(e.primary, e.primary) + '</td><td>' + e.usages.map(u => tag(u, u)).join(' ') +
+    '</td><td>' + tag(e.status, e.status) + '</td><td><pre>' +
+    JSON.stringify({cache: e.cache, derivation: e.derivation, reasons: e.unknown_reasons}, null, 0) +
+    '</pre></td></tr>').join('');
+}
+async function loadImpact() {
+  const secret = document.getElementById('secret').value.trim();
+  if (!secret) return;
+  const report = await getJSON('/api/impact?secret=' + encodeURIComponent(secret));
+  document.getElementById('impact').textContent = JSON.stringify(report, null, 2);
+}
+async function resetStore() {
+  await fetch('/api/reset', {method: 'POST'});
+  await loadGraph();
+}
+loadGraph().catch(err => { document.getElementById('status').textContent = err.message; });
+</script>
+</body>
+</html>

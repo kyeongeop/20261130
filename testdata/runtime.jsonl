@@ -1,0 +1,5 @@
+{"observed_at":"2026-11-30T11:00:00Z","origin":"runtime/billing.log","service":"billing","action":"cache_refresh","secret":"master-signing-key","cache":{"ttl_seconds":300,"refresh_mode":"ttl","last_observed":"2026-11-30T11:00:00Z"}}
+{"observed_at":"2026-11-30T11:01:00Z","origin":"runtime/api.log","service":"api-gateway","action":"secret_read","secret":"master-signing-key"}
+{"observed_at":"2026-11-30T11:02:00Z","origin":"runtime/token.log","service":"token-worker","action":"secret_derive","secret":"master-signing-key","derive":{"algorithm":"HKDF-SHA256","info":"token-signing","length":32,"child_secret":"token-signing-key"}}
+{"observed_at":"2026-11-30T11:03:00Z","origin":"runtime/legacy.log","service":"legacy-batch","action":"unknown_dependency","note":"instrumentation missing; cannot prove key independence"}
+{"observed_at":"2026-11-30T11:04:00Z","origin":"runtime/edge.log","service":"edge-proxy","action":"mystery_call","secret":"master-signing-key","unknown":true}

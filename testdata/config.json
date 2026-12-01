@@ -1,0 +1,32 @@
+{
+  "kind": "config",
+  "origin": "config/prod.yaml",
+  "observed_at": "2026-11-30T10:00:00Z",
+  "entries": [
+    {
+      "service": "api-gateway",
+      "secret": "master-signing-key",
+      "access": "read",
+      "note": "loaded via secret manager SDK at startup"
+    },
+    {
+      "service": "billing",
+      "secret": "master-signing-key",
+      "access": "cache",
+      "cache_ttl_seconds": 300,
+      "refresh_mode": "ttl"
+    },
+    {
+      "service": "token-worker",
+      "secret": "master-signing-key",
+      "access": "derive",
+      "derive": {
+        "algorithm": "HKDF-SHA256",
+        "info": "token-signing",
+        "salt": "rotation-console",
+        "length": 32,
+        "child_secret": "token-signing-key"
+      }
+    }
+  ]
+}
