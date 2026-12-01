@@ -1,0 +1,19 @@
+{
+  "config": {
+    "service_id": "payments-api",
+    "namespace": "production",
+    "config_name": "payments-api",
+    "secret_name": "payments-signing-key",
+    "key_name": "payments-signing",
+    "version": 7,
+    "labels": {
+      "owner": "payments-platform"
+    }
+  },
+  "permissions": [
+    "secrets.read",
+    "secrets.write",
+    "keys.derive",
+    "secrets.rollback"
+  ]
+}
