@@ -1,0 +1,8 @@
+stat::number_of_executed_units: 5
+stat::average_exec_per_sec:     0
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              33
+configured_runs: 5000
+fuzzer_exit_code: 134
+minimizer_exit_code: 0

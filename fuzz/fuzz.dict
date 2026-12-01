@@ -1,0 +1,4 @@
+# Frame protocol dictionary for fuzz_target.
+magic_fzev="FZEV"
+tag_zero="\x40"
+newline="\x0a"

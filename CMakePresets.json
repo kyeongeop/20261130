@@ -1,0 +1,35 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "clang-fuzzer",
+      "displayName": "Clang with libFuzzer, ASan and UBSan",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "FUZZ_EVIDENCE_ENABLE_SANITIZERS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "clang-fuzzer",
+      "configurePreset": "clang-fuzzer"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "clang-fuzzer",
+      "configurePreset": "clang-fuzzer",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

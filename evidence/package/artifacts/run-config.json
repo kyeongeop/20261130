@@ -1,0 +1,24 @@
+{
+  "schema": "fuzz-evidence.run-config/v1",
+  "label": "fuzz-lab-20261130",
+  "fuzzing_engine": "libFuzzer",
+  "language_standard": "C++20",
+  "compiler": "Ubuntu clang version 21.1.8 (6ubuntu1)",
+  "target": "fuzz_target",
+  "target_path": "/home/hj/userfeedback3/uid6-0019/build/fuzz_target",
+  "seed_corpus": "/tmp/fuzz-evidence-run-2115675/corpus",
+  "dictionary": "/home/hj/userfeedback3/uid6-0019/fuzz/fuzz.dict",
+  "artifact_prefix": "/tmp/fuzz-evidence-run-2115675/artifacts",
+  "fuzzer_command": "/home/hj/userfeedback3/uid6-0019/build/fuzz_target /tmp/fuzz-evidence-run-2115675/corpus -runs=5000 -timeout=10 -artifact_prefix=/tmp/fuzz-evidence-run-2115675/artifacts/ -dict=/home/hj/userfeedback3/uid6-0019/fuzz/fuzz.dict -print_final_stats=1",
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "environment": {
+    "ASAN_OPTIONS": "abort_on_error=1:detect_leaks=0:symbolize=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "fuzzer_exit_code": 134,
+  "crash_artifact": "/tmp/fuzz-evidence-run-2115675/artifacts/crash-533e91c007063d2a529c30cacced671d96476a1d",
+  "minimized_input": "/tmp/fuzz-evidence-run-2115675/minimize-work/minimized-from-533e91c007063d2a529c30cacced671d96476a1d"
+}

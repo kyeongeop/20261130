@@ -1,0 +1,6 @@
+build/
+evidence-out/
+*.o
+*.a
+compile_commands.json
+.cache/
