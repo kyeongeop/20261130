@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "package_id": "detections-2026-12",
+  "engine": {
+    "name": "detection-engine",
+    "min_version": "2.0.0",
+    "max_version": "2.9.9"
+  },
+  "rules": [
+    {
+      "id": "auth-bruteforce",
+      "name": "Repeated authentication failures",
+      "version": "1.0.0",
+      "severity": "high",
+      "pattern": "^login failed for ${ACCOUNT}$"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ACCOUNT",
+      "value": "admin",
+      "description": "Account name used by the detection"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "normalizer",
+      "version": "1.4.2"
+    }
+  ]
+}
