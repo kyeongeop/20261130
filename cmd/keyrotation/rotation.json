@@ -1,0 +1,43 @@
+{
+  "seq": {},
+  "tables": {
+    "recovery_tasks": {
+      "columns": [
+        "id",
+        "rotation_id",
+        "old_version",
+        "reason",
+        "resolved",
+        "created_at",
+        "resolved_at"
+      ],
+      "rows": null
+    },
+    "rotation_events": {
+      "columns": [
+        "id",
+        "rotation_id",
+        "stage",
+        "action",
+        "detail",
+        "success",
+        "created_at"
+      ],
+      "rows": null
+    },
+    "rotations": {
+      "columns": [
+        "id",
+        "status",
+        "current_stage",
+        "previous_stage",
+        "old_version",
+        "new_version",
+        "rollback_stage",
+        "created_at",
+        "updated_at"
+      ],
+      "rows": null
+    }
+  }
+}
