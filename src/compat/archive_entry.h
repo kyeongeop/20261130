@@ -1,0 +1,6 @@
+#ifndef FIRMWARE_VERIFIER_COMPAT_ARCHIVE_ENTRY_H
+#define FIRMWARE_VERIFIER_COMPAT_ARCHIVE_ENTRY_H
+
+#include "archive.h"
+
+#endif
