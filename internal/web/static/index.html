@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>密钥轮换控制台</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="密钥轮换控制台首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M7 10V7a5 5 0 0 1 10 0v3M5.8 10h12.4v9.2H5.8z"></path>
+            <path d="M12 13.5v2.8"></path>
+          </svg>
+        </span>
+        <span>
+          <strong>密钥轮换控制台</strong>
+          <small>ROLLING KEY ROTATION</small>
+        </span>
+      </a>
+      <div class="topbar-meta">
+        <span class="environment"><i></i> 本地文件模式</span>
+        <span class="connection" id="connection-status">正在连接</span>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">ZERO-DOWNTIME OPERATIONS</p>
+          <h1>滚动轮换</h1>
+          <p class="hero-copy">
+            新版本先开放读取，写入端按批次迁移；任一批次失败立即停下并保留现场，观察窗口结束后才停用旧版本。
+          </p>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric">
+            <span>当前写入版本</span>
+            <strong id="metric-version">—</strong>
+          </div>
+          <div class="metric">
+            <span>健康消费者</span>
+            <strong id="metric-healthy">—</strong>
+          </div>
+          <div class="metric">
+            <span>轮换状态</span>
+            <strong id="metric-status">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <div class="alert-banner" id="alert-banner" hidden>
+        <span class="alert-icon">!</span>
+        <div>
+          <strong id="alert-title"></strong>
+          <p id="alert-message"></p>
+        </div>
+        <button
+          class="icon-button"
+          id="alert-close"
+          type="button"
+          aria-label="关闭提示"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="layout">
+        <div class="main-column">
+          <section class="panel rotation-panel">
+            <header class="panel-header">
+              <div>
+                <p class="section-kicker">ROTATION WORKFLOW</p>
+                <h2>轮换流程</h2>
+              </div>
+              <div class="header-actions">
+                <span class="status-pill" id="rotation-pill">待命</span>
+                <button
+                  class="icon-button"
+                  id="refresh-button"
+                  type="button"
+                  title="立即刷新"
+                  aria-label="立即刷新"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"></path>
+                  </svg>
+                </button>
+              </div>
+            </header>
+
+            <div class="stepper" id="stepper">
+              <div class="step" data-step="publish">
+                <span class="step-number">01</span>
+                <div>
+                  <strong>发布新版本</strong><small>生成密钥并开放读取</small>
+                </div>
+              </div>
+              <div class="step" data-step="switch">
+                <span class="step-number">02</span>
+                <div>
+                  <strong>分批切换写入</strong
+                  ><small>每批原子提交，失败即停</small>
+                </div>
+              </div>
+              <div class="step" data-step="observe">
+                <span class="step-number">03</span>
+                <div>
+                  <strong>观察窗口</strong
+                  ><small>双版本并存，验证线上流量</small>
+                </div>
+              </div>
+              <div class="step" data-step="retire">
+                <span class="step-number">04</span>
+                <div>
+                  <strong>停用旧版本</strong><small>撤销旧密钥读取权限</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="rotation-summary" id="rotation-summary">
+              <div class="progress-copy">
+                <span id="progress-label">尚无轮换任务</span>
+                <span id="progress-value">0 / 0 批</span>
+              </div>
+              <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="批次进度"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+              <div class="batch-grid" id="batch-grid">
+                <div class="empty-inline">
+                  启动轮换后，这里会显示每一批的写入端切换结果。
+                </div>
+              </div>
+            </div>
+
+            <form class="start-form" id="start-form">
+              <label>
+                <span>每批消费者数</span>
+                <select id="batch-size" name="batchSize">
+                  <option value="1">1 个 / 批</option>
+                  <option value="2" selected>2 个 / 批</option>
+                  <option value="3">3 个 / 批</option>
+                  <option value="4">4 个 / 批</option>
+                </select>
+              </label>
+              <label>
+                <span>观察窗口</span>
+                <select id="observe-seconds" name="observeSeconds">
+                  <option value="5">5 秒</option>
+                  <option value="15">15 秒</option>
+                  <option value="30" selected>30 秒</option>
+                  <option value="60">60 秒</option>
+                  <option value="300">5 分钟</option>
+                </select>
+              </label>
+              <button class="primary-button" id="start-button" type="submit">
+                <span>开始滚动轮换</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M14 7l5 5-5 5"></path>
+                </svg>
+              </button>
+              <button
+                class="primary-button warning-button"
+                id="resume-button"
+                type="button"
+                hidden
+              >
+                恢复失败批次
+              </button>
+              <button
+                class="secondary-button"
+                id="finalize-button"
+                type="button"
+                hidden
+              >
+                完成并停用旧版本
+              </button>
+            </form>
+            <p class="form-hint" id="form-hint">
+              批次大小按消费者排序切分。开始前可将某个消费者标记为故障，验证失败即停。
+            </p>
+          </section>
+
+          <section class="panel">
+            <header class="panel-header">
+              <div>
+                <p class="section-kicker">VERSION LEDGER</p>
+                <h2>密钥版本</h2>
+              </div>
+              <span class="muted" id="version-count">0 个版本</span>
+            </header>
+            <div class="version-list" id="version-list">
+              <div class="empty-state">正在载入版本信息…</div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <header class="panel-header">
+              <div>
+                <p class="section-kicker">CONSUMER FLEET</p>
+                <h2>消费者</h2>
+              </div>
+              <span class="muted">读版本 / 写版本</span>
+            </header>
+            <div class="consumer-grid" id="consumer-grid">
+              <div class="empty-state">正在载入消费者…</div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel observation-panel">
+            <p class="section-kicker">OBSERVATION</p>
+            <h2>观察窗口</h2>
+            <div class="countdown" id="countdown">
+              <span id="countdown-value">—</span>
+              <small id="countdown-label">等待轮换</small>
+            </div>
+            <div class="observation-meter">
+              <i id="observation-meter-fill"></i>
+            </div>
+            <p class="side-copy" id="observation-copy">
+              所有写入端切换成功后开始计时。超时前旧版本保持可用，超时后自动撤销旧版本读取权限。
+            </p>
+            <dl class="observation-details">
+              <div>
+                <dt>旧版本</dt>
+                <dd id="detail-old">—</dd>
+              </div>
+              <div>
+                <dt>新版本</dt>
+                <dd id="detail-new">—</dd>
+              </div>
+              <div>
+                <dt>失败批次</dt>
+                <dd id="detail-failure">未发生</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="panel audit-panel">
+            <header class="panel-header compact">
+              <div>
+                <p class="section-kicker">AUDIT TRAIL</p>
+                <h2>操作记录</h2>
+              </div>
+            </header>
+            <div class="audit-list" id="audit-list">
+              <div class="empty-state">暂无操作记录</div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span
+        >密钥材料使用 AES-256-GCM 加密，状态持久化至仓库内 SQLite 文件。</span
+      >
+      <span id="server-time">—</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
