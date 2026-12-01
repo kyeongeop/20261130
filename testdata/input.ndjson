@@ -1,0 +1,5 @@
+{"level":"info","ts":"2026-12-01T10:00:00Z","user":{"id":7,"email":"alice@example.com"},"request":{"authorization":"Bearer abc.def.ghi","headers":[{"name":"x-api-key","value":"sk-1234567890abcdef"},{"name":"content-type","value":"application/json"}]},"recipients":["bob@example.com","alice@example.com","carol@example.com"],"contact":"alice@example.com","note":"contact alice@example.com please","counts":[1,2,3],"active":true,"meta":null,"ratio":3.14,"tokens":["eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"],"trace":{"payload":"aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899"},"token":"9f86d081884c7d659a2feaa0c55ad015"}
+plain text without json stays untouched
+
+{"email":"dan@example.com","backup":["dan@example.com"]}
+{"broken":
