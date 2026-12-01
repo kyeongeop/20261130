@@ -1,0 +1,5 @@
+rule bad_syntax uses "payment_event" {
+  when event.amount > {
+    emit "missing comparison operand"
+  }
+}

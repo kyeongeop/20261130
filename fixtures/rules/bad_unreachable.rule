@@ -1,0 +1,12 @@
+rule bad_unreachable uses "payment_event" {
+  when event.amount > 100 and event.amount < 50 {
+    emit "impossible amount window"
+  }
+  when false {
+    emit "constant false branch"
+  }
+  when event.amount > 10 {
+    return
+    emit "statement after return is dead"
+  }
+}

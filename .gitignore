@@ -1,0 +1,6 @@
+# Local rule storage produced by the rulec save command.
+/data/
+
+# Go test and build artifacts.
+*.test
+*.out

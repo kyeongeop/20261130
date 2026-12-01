@@ -1,0 +1,6 @@
+rule bad_reference uses "payment_event" {
+  when event.amount > score {
+    let risk = event.unknown_field * 2
+    emit "unknown variable and field"
+  }
+}

@@ -1,0 +1,5 @@
+rule bad_type uses "payment_event" {
+  when event.amount + event.currency > 100 {
+    emit "string cannot participate in arithmetic"
+  }
+}

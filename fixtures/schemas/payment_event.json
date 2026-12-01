@@ -1,0 +1,9 @@
+{
+  "name": "payment_event",
+  "fields": [
+    { "name": "amount", "type": "number" },
+    { "name": "currency", "type": "string" },
+    { "name": "country", "type": "string" },
+    { "name": "is_guest", "type": "bool" }
+  ]
+}
