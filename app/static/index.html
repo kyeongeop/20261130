@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>漏洞分诊工作台 · 多别名案件合并</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">VULNERABILITY TRIAGE</p>
+        <h1>多别名案件合并</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="safety-chip">人工确认后才会合并</span>
+        <button class="button ghost" id="refresh-button">刷新</button>
+        <button class="button primary" id="new-case-button">登记来源案件</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel case-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">CASES</p>
+            <h2>案件</h2>
+          </div>
+          <span class="count" id="case-count">0</span>
+        </div>
+        <p class="hint">勾选多个案件可人工合并；列表默认仅显示未合并案件。</p>
+        <div class="selection-bar" id="selection-bar">
+          <span id="selection-copy">未选择案件</span>
+          <button class="button small" id="manual-merge-button" disabled>
+            人工合并所选
+          </button>
+        </div>
+        <div class="case-list" id="case-list"></div>
+      </aside>
+
+      <section class="detail-panel" id="detail-panel">
+        <div class="empty-state">
+          <p class="eyebrow">SOURCE OF TRUTH</p>
+          <h2>选择一个案件查看来源差异</h2>
+          <p>来源描述、别名、证据、评论和负责人历史会在这里集中展示。</p>
+        </div>
+      </section>
+
+      <aside class="panel suggestion-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ALIAS PROPAGATION</p>
+            <h2>待确认建议</h2>
+          </div>
+          <span class="count accent" id="suggestion-count">0</span>
+        </div>
+        <p class="hint">不同来源命中同一规范化别名时生成建议，不会自动合并。</p>
+        <div class="suggestion-list" id="suggestion-list"></div>
+      </aside>
+    </main>
+
+    <dialog id="modal">
+      <form method="dialog" id="modal-form">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow" id="modal-eyebrow">ACTION</p>
+            <h2 id="modal-title">确认操作</h2>
+          </div>
+          <button class="icon-button" value="cancel" formnovalidate aria-label="关闭">×</button>
+        </div>
+        <div id="modal-body"></div>
+        <div class="modal-actions">
+          <button class="button ghost" value="cancel" formnovalidate>取消</button>
+          <button class="button primary" id="modal-submit" type="button">确认</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
