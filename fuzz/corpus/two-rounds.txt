@@ -1,0 +1,3 @@
+{"label":"seed-v1","crashes":[{"signature":"asan:heap","count":1}],"coverage":{"points":["a.c:1"],"metrics":{"edges":[1,2]}},"corpus":[{"sha256":"aa","size":1}]}
+---
+{"label":"seed-v2","crashes":[{"signature":"asan:heap","count":2},{"signature":"ubsan:shift","count":1}],"coverage":{"points":["a.c:1","a.c:2"],"metrics":{"edges":[2,2]}},"corpus":[{"sha256":"aa","size":1},{"sha256":"bb","size":2}]}

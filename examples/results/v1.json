@@ -1,0 +1,61 @@
+{
+  "schema": "fuzzlab.snapshot.v1",
+  "label": "compiler-gcc-14",
+  "run": {
+    "timestamp": "2026-11-28T02:00:00Z",
+    "duration_ms": 900000
+  },
+  "crashes": [
+    {
+      "signature": "AddressSanitizer: heap-buffer-overflow in parse_chunk",
+      "count": 3,
+      "sample": "crash-7f20d1c4"
+    },
+    {
+      "signature": "UndefinedBehaviorSanitizer: signed-integer-overflow in checksum",
+      "count": 1,
+      "sample": "crash-a3cd9902"
+    },
+    {
+      "signature": "AddressSanitizer: use-after-free in free_node",
+      "count": 2,
+      "sample": "crash-5b8e310a"
+    },
+    {
+      "id": "stack-hash-01",
+      "signature": "unknown: 0x4021 -> 0x7f31",
+      "known": false,
+      "count": 1,
+      "sample": "crash-unknown-01"
+    }
+  ],
+  "coverage": {
+    "points": [
+      "src/parser.cpp:41",
+      "src/parser.cpp:52",
+      "src/legacy.cpp:9"
+    ],
+    "metrics": {
+      "edges": {
+        "covered": 128,
+        "total": 200
+      },
+      "lines": {
+        "covered": 74,
+        "total": 120
+      }
+    }
+  },
+  "corpus": [
+    {
+      "sha256": "3f786850e387550fdab836ed7e6dc881de23001b",
+      "path": "corpus/seed-basic",
+      "size": 32
+    },
+    {
+      "sha256": "89e6c98d92887913cadf06b2adb97f26cde4849b",
+      "path": "corpus/seed-legacy",
+      "size": 17
+    }
+  ]
+}
