@@ -1,0 +1,30 @@
+[
+  {
+    "vuln_id": "CVE-2026-1001",
+    "package": "vulnpkg",
+    "package_version": "1.2.3",
+    "vulnerable_function": "vulnpkg.legacy.load",
+    "summary": "legacy.load 反序列化不可信输入导致 RCE"
+  },
+  {
+    "vuln_id": "CVE-2026-1002",
+    "package": "unusedpkg",
+    "package_version": "0.9.0",
+    "vulnerable_function": "unusedpkg.deprecated.run",
+    "summary": "deprecated.run 存在路径穿越"
+  },
+  {
+    "vuln_id": "CVE-2026-1003",
+    "package": "shadowpkg",
+    "package_version": "4.5.6",
+    "vulnerable_function": "handler",
+    "summary": "动态分派目标 handler()，静态分析无法确认实际函数"
+  },
+  {
+    "vuln_id": "CVE-2026-1004",
+    "package": "phantompkg",
+    "package_version": "2.0.0",
+    "vulnerable_function": "phantompkg.ghost.eval",
+    "summary": "SBOM 按版本号报出，但源码中没有任何引用"
+  }
+]
