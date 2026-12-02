@@ -1,0 +1,94 @@
+[
+  {
+    "id": "CVE-2024-3727",
+    "aliases": ["GHSA-6xv5-2q3j-5g9m"],
+    "summary": "Container image default inherits supplementary groups from the container process",
+    "details": "A flaw was found in github.com/containers/image where a container image could inherit supplementary groups.",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+      }
+    ],
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "Go",
+          "name": "github.com/containers/image",
+          "purl": "pkg:golang/github.com/containers/image"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {"introduced": "0"},
+              {"fixed": "5.31.1"}
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {"type": "ADVISORY", "url": "https://access.redhat.com/security/cve/CVE-2024-3727"},
+      {"type": "FIX", "url": "https://github.com/containers/image/pull/2270"}
+    ]
+  },
+  {
+    "id": "GHSA-78xj-cgh5-2h22",
+    "aliases": ["CVE-2024-29039"],
+    "summary": "Information leakage of headers in requests for HTTP gem",
+    "details": "The HTTP gem did not preserve the Authorization header across redirects correctly.",
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+      }
+    ],
+    "affected": [
+      {
+        "package": {"ecosystem": "RubyGems", "name": "http"},
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {"introduced": "0.12.0"},
+              {"fixed": "0.12.4"},
+              {"introduced": "1.0.0"},
+              {"fixed": "1.2.5"}
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {"type": "WEB", "url": "https://github.com/httprb/http/security/advisories/GHSA-78xj-cgh5-2h22"}
+    ]
+  },
+  {
+    "id": "CVE-2024-37890",
+    "aliases": ["GHSA-3h5v-q93c-6h6q"],
+    "summary": "ws affected by a DoS when handling a request with many HTTP headers",
+    "details": "A request with a number of headers exceeding the server.maxHeadersCount threshold could be used to crash a ws server.",
+    "severity": [
+      {"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}
+    ],
+    "affected": [
+      {
+        "package": {"ecosystem": "npm", "name": "ws"},
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {"introduced": "8.0.0"},
+              {"fixed": "8.17.1"}
+            ]
+          }
+        ]
+      }
+    ],
+    "references": [
+      {"type": "ADVISORY", "url": "https://github.com/advisories/GHSA-3h5v-q93c-6h6q"}
+    ]
+  }
+]
+

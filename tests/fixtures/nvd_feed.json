@@ -1,0 +1,180 @@
+{
+  "resultsPerPage": 3,
+  "startIndex": 0,
+  "totalResults": 3,
+  "format": "NVD_CVE",
+  "version": "2.0",
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2024-37890",
+        "sourceIdentifier": "security-advisories@github.com",
+        "vulnStatus": "Analyzed",
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "ws is an open source WebSocket implementation. A request with many headers could crash the ws server."
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                "attackVector": "NETWORK",
+                "baseScore": 7.5,
+                "baseSeverity": "HIGH"
+              },
+              "baseScore": 7.5,
+              "baseSeverity": "HIGH"
+            }
+          ]
+        },
+        "references": [
+          {
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37890",
+            "tags": ["Vendor Advisory"]
+          },
+          {
+            "url": "https://github.com/websockets/ws/releases/tag/8.17.1",
+            "tags": ["Release Notes"]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:websockets:ws:8.16.0:*:*:*:*:node.js:*:*",
+                    "versionStartIncluding": "8.0.0",
+                    "versionEndExcluding": "8.17.1"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2023-45803",
+        "sourceIdentifier": "secalert@redhat.com",
+        "vulnStatus": "Modified",
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "urllib3 would not strip the Cookie header while redirecting in cross-origin requests."
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:U/C:H/I:N/A:N",
+                "baseScore": 4.2,
+                "baseSeverity": "MEDIUM"
+              },
+              "baseScore": 4.2,
+              "baseSeverity": "MEDIUM"
+            }
+          ]
+        },
+        "references": [
+          {
+            "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-g4mx-q9vg-27p4",
+            "tags": ["Third Party Advisory"]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:python:urllib3:1.26.17:*:*:*:*:python:*:*",
+                    "versionStartIncluding": "1.26.0",
+                    "versionEndExcluding": "1.26.18"
+                  },
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:python:urllib3:2.0.6:*:*:*:*:python:*:*",
+                    "versionStartIncluding": "2.0.0",
+                    "versionEndExcluding": "2.0.7"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2021-44228",
+        "sourceIdentifier": "secalert@redhat.com",
+        "vulnStatus": "Analyzed",
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "JNDI features used in log4j do not protect against attacker-controlled LDAP data (Log4Shell)."
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "baseScore": 10.0,
+                "baseSeverity": "CRITICAL"
+              },
+              "baseScore": 10.0,
+              "baseSeverity": "CRITICAL"
+            }
+          ]
+        },
+        "references": [
+          {
+            "url": "https://logging.apache.org/log4j/2.x/security.html",
+            "tags": ["Vendor Advisory", "Patch"]
+          }
+        ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:apache:log4j-core:2.14.1:*:*:*:*:java:*:*",
+                    "versionStartIncluding": "2.0.0",
+                    "versionEndExcluding": "2.15.0"
+                  },
+                  {
+                    "vulnerable": false,
+                    "criteria": "cpe:2.3:h:apache:server:*:*:*:*:*:*:*:*"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
